@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>小呆同學日記（薇薇版）</title>
+<style>
+  :root{
+    --paper:#FBF4E4; --paper2:#F5EBD3; --ink:#1B1B18; --muted:#5C584C;
+    --blue:#3D6FA8; --blue-deep:#2F5A8C; --blue-pale:#DCE9F5; --blue-paler:#EAF2FA;
+    --yellow:#FFD81F; --yellow-soft:#FFF0A6; --beige:#F3E7C8; --line:#E2D5B4;
+    --card:#FFFDF6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,216,31,.14), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 90% 12%, rgba(61,111,168,.10), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(120,100,50,.022) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,100,50,.018) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg,var(--paper),var(--paper2));
+    min-height:100dvh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:26px 18px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .datetag{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;
+    padding:6px 16px 6px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .datetag .y{color:var(--yellow)}
+  h1{font-size:clamp(38px,9vw,58px);line-height:1.08;margin:16px 0 6px;font-weight:900;letter-spacing:.01em}
+  h1 .diary{color:var(--blue);position:relative;white-space:nowrap}
+  h1 .diary::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:.22em;background:var(--yellow);z-index:-1;border-radius:2px;transform:skewX(-12deg)}
+  .subtitle{font-size:clamp(18px,4.6vw,23px);font-weight:800;margin:0}
+  .updated{color:var(--muted);font-size:14px;font-weight:600;margin:8px 0 0}
+  nav{position:sticky;top:10px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+  nav a{flex:1 1 28%;text-align:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;
+    background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:10px 8px;min-height:44px;
+    display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 rgba(27,27,24,.85)}
+  nav a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(27,27,24,.85)}
+  nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  section{scroll-margin-top:128px;margin-top:34px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec-label{background:var(--blue);color:#fff;font-weight:900;font-size:20px;letter-spacing:.04em;
+    padding:7px 22px 7px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+  .sec-label.yellow{background:var(--yellow);color:var(--ink)}
+  .sec-count{font-weight:800;color:var(--blue-deep);font-size:14px;background:var(--blue-pale);
+    border-radius:999px;padding:4px 12px}
+  .focus{display:grid;gap:16px}
+  .card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px 20px 18px;
+    box-shadow:5px 5px 0 rgba(61,111,168,.35)}
+  .card-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .num{background:var(--blue);color:#fff;font-weight:900;font-size:20px;width:42px;height:42px;flex:0 0 42px;
+    display:flex;align-items:center;justify-content:center;
+    clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+  .chip{font-size:13px;font-weight:900;letter-spacing:.05em;padding:5px 12px;border-radius:999px}
+  .chip.decide{background:var(--yellow);color:var(--ink)}
+  .chip.wait{background:var(--blue-pale);color:var(--blue-deep)}
+  .when{font-weight:800;color:var(--blue-deep);font-size:15px}
+  .card h2{font-size:clamp(21px,5.4vw,27px);line-height:1.3;margin:14px 0 8px;font-weight:900}
+  .card p{margin:0;font-size:16.5px;line-height:1.75;color:#33302A}
+  .inner{background:var(--beige);border-radius:14px;padding:13px 16px;margin-top:14px;font-size:16px;line-height:1.7}
+  .inner b{color:var(--blue-deep)}
+  .next{margin-top:14px;padding-top:13px;border-top:1.5px dashed var(--line);font-size:16px;line-height:1.7}
+  .next b{color:var(--blue)}
+  .days{background:var(--blue-paler);border:2px solid var(--ink);border-radius:20px;padding:8px 18px;
+    box-shadow:5px 5px 0 rgba(61,111,168,.35)}
+  .day{display:flex;gap:14px;padding:13px 2px;border-bottom:1.5px dashed #B9CFE6;align-items:baseline}
+  .day:last-child{border-bottom:none}
+  .day .date{flex:0 0 108px;font-weight:900;color:var(--blue-deep);font-size:15.5px;line-height:1.45}
+  .day .date .t{display:block;color:var(--muted);font-size:13px;font-weight:700}
+  .day .what{font-size:16.5px;line-height:1.6;font-weight:600}
+  .tag{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+  .tag.ok{background:var(--yellow)}
+  .tag.todo{background:#fff;color:var(--blue-deep);border:1.5px solid var(--blue)}
+  .tag.pending{background:var(--yellow-soft);color:#6B5A00}
+  .list{display:grid;gap:12px}
+  .item{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:15px 18px;
+    display:flex;gap:14px;align-items:baseline;box-shadow:4px 4px 0 rgba(61,111,168,.28)}
+  .item .who{flex:0 0 auto;font-weight:900;color:#fff;background:var(--blue);border-radius:10px;
+    padding:4px 12px;font-size:15px;white-space:nowrap}
+  .item .desc{font-size:16.5px;line-height:1.6;font-weight:600}
+  .done .item{background:var(--blue-paler);box-shadow:4px 4px 0 rgba(61,111,168,.22)}
+  .done .check{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--yellow);
+    border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;align-self:center}
+  .done .when2{margin-left:auto;flex:0 0 auto;color:var(--muted);font-weight:800;font-size:14px}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.8}
+  footer .rule{width:56px;height:5px;background:var(--yellow);border-radius:3px;margin:0 auto 14px;transform:skewX(-16deg)}
+  @media (min-width:720px){
+    .wrap{padding-top:44px}
+    nav a{flex:1 1 auto}
+    section{scroll-margin-top:84px}
+    .card{padding:26px 30px 22px}
+    .day .date{flex-basis:170px}
+    .day .date .t{display:inline;margin-left:6px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="datetag">2026 年 12 月 22 日（星期二）冬至　<span class="y">最後更新：2026-12-22 08:41</span></span>
+  <h1>小呆同學<span class="diary">日記</span></h1>
+  <p class="subtitle">薇薇今天忙什麼？</p>
+  <p class="updated">最後更新：2026-12-22 08:41・今日焦點、未來 7 天、等待回覆、呆呆窩、旅行與生活，一次看完。</p>
+
+  <nav aria-label="本頁目錄">
+    <a href="#focus">今日焦點</a>
+    <a href="#week">未來 7 天</a>
+    <a href="#waiting">等待回覆</a>
+    <a href="#home">呆呆窩</a>
+    <a href="#travel">旅行與生活</a>
+    <a href="#done">最近完成</a>
+  </nav>
+
+  <section id="focus">
+    <div class="sec-head"><span class="sec-label yellow">今日焦點</span><span class="sec-count">3 件事</span></div>
+    <div class="focus">
+
+      <article class="card">
+        <div class="card-top"><span class="num">1</span><span class="chip decide">今天到期</span><span class="when">12/22（二）冬至</span></div>
+        <h2>封面挑 15 張、演員名單、Vocal Track 都在今天</h2>
+        <p>薇薇從封面 30 張挑 15 張優先調色；宇丞提供演員名單和報價；張凱提供修改後 Vocal Track；腳本 V3 Final 最終確認與舞步確認到期。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">2</span><span class="chip decide">今晚</span><span class="when">12/22（二）晚餐・21:00</span></div>
+        <h2>晚餐拍宣傳 Reels_02，21:00 與宇丞線上討論 V3</h2>
+        <p>晚餐時段拍不要拌宣傳 Reels_02（咖哩飯，12/30 自動發布，出國前設定好）；21:00–21:30 與宇丞線上討論 V3。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">3</span><span class="chip decide">今天 14:50</span><span class="when">12/22（二）14:50</span></div>
+        <h2>14:50 去程航班開放線上選位</h2>
+        <p>14:50 去程航班開放線上選位，Leo 辦理兩人選位。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="week">
+    <div class="sec-head"><span class="sec-label">未來 7 天</span><span class="sec-count">12/23 – 12/28</span></div>
+    <div class="days">
+      <div class="day"><span class="date">12/23（三）</span><span class="what">薇薇最終確認 Vocal Track；完全娛樂預期播出；確認《超級大熱門》播出時間；不要拌宣傳 Reels_01_02 出國前剪輯完成並設定 IG 自動發布（_01 12/26 發布、_02 12/30 發布，12/24 出國前剪好並設定好；_03 1/2 發布，回國後處理）。<span class="tag todo">待辦</span></span></div>
+      <div class="day"><span class="date">12/24（四）</span><span class="what">河內跨年旅行出發（至 1/1）。</span></div>
+      <div class="day"><span class="date">12/25（五）</span><span class="what">張凱開始混音（12/25–12/31）；板板開始調色封面 15 張。</span></div>
+      <div class="day"><span class="date">12/26（六）</span><span class="what">不要拌宣傳 Reels_01 發布；寧平一日遊。</span></div>
+      <div class="day"><span class="date">12/27（日）</span><span class="what">晚上板板交調色版 15 張，薇薇同晚選好 10 張修圖。</span></div>
+      <div class="day"><span class="date">12/28（一）</span><span class="what">板板開始修圖 10 張；下龍灣郵輪（12/28–12/29）。</span></div>
+    </div>
+  </section>
+
+  <section id="waiting">
+    <div class="sec-head"><span class="sec-label">等待回覆</span><span class="sec-count">7 件</span></div>
+    <div class="list">
+      <div class="item"><span class="who">河內餐廳</span><span class="desc">河內餐廳訂位確認（一家已確認、其餘等回覆）。</span></div>
+      <div class="item"><span class="who">板板</span><span class="desc">封面新時程待板板確認。</span></div>
+      <div class="item"><span class="who">今網</span><span class="desc">今網裝機待專人來電確認。</span></div>
+      <div class="item"><span class="who">派歌</span><span class="desc">派歌代報名費付款方式。</span></div>
+      <div class="item"><span class="who">政大之聲</span><span class="desc">政大之聲訪綱先討論再回覆。</span></div>
+      <div class="item"><span class="who">TVBS</span><span class="desc">TVBS 專訪實際時段（1/15 下午暫留）。</span></div>
+      <div class="item"><span class="who">AJ2</span><span class="desc">AJ2 沙發配送通知。</span></div>
+    </div>
+  </section>
+
+  <section id="home">
+    <div class="sec-head"><span class="sec-label">呆呆窩</span><span class="sec-count">驗收完成・等退場結算</span></div>
+    <div class="days">
+      <div class="day"><span class="date">驗收・退場</span><span class="what">裝潢驗收與尾款已處理，等社區通知退場結算。</span></div>
+      <div class="day"><span class="date">餐椅</span><span class="what">小飛象餐椅已選定木色與布色，1/7 前取貨。</span></div>
+      <div class="day"><span class="date">今網裝機</span><span class="what">今網預約 1/2 上午裝機，待專人來電確認。</span></div>
+      <div class="day"><span class="date">眠豆腐</span><span class="what">1/5 晚眠豆腐試躺。</span></div>
+      <div class="day"><span class="date">遷戶口</span><span class="what">遷戶口選定 1/22 上午。</span></div>
+    </div>
+  </section>
+
+  <section id="travel">
+    <div class="sec-head"><span class="sec-label">旅行與生活</span><span class="sec-count">河內跨年旅行 12/24 – 1/1</span></div>
+    <div class="days">
+      <div class="day"><span class="date">12/24–1/1</span><span class="what">河內 12/24 出發、1/1 回程。</span></div>
+      <div class="day"><span class="date">今天 14:50</span><span class="what">今天 14:50 去程航班選位。</span></div>
+      <div class="day"><span class="date">換錢</span><span class="what">換錢已完成。</span></div>
+      <div class="day"><span class="date">餐廳訂位</span><span class="what">餐廳確認陸續回覆中。</span></div>
+    </div>
+  </section>
+
+  <section id="done" class="done">
+    <div class="sec-head"><span class="sec-label yellow">最近完成</span><span class="sec-count">12/20 – 12/21</span></div>
+    <div class="list">
+      <div class="item"><span class="check" aria-hidden="true">✓</span><span class="desc">12/21 宇丞 V3 提案、換錢、不要拌宣傳 Reels_01 拍攝已完成。</span></div>
+      <div class="item"><span class="check" aria-hidden="true">✓</span><span class="desc">12/20 薇薇選好封面 30 張給板板、宣傳 Reels 自拍腳本確認、拿派完成。</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="rule"></div>
+    小呆同學整理・最後更新：2026-12-22 08:41
+  </footer>
+
+</div>
+</body>
+</html>

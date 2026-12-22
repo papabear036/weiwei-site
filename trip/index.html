@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Leo與薇薇的聖誕跨年小蜜月：河內、寧平、下龍灣 9 天行程，12/24–1/1。">
+<link rel="icon" href="data:,">
+<title>聖誕跨年小蜜月行程</title>
+<style>
+  :root{
+    --paper:#FBF4E4; --paper2:#F5EBD3; --ink:#1B1B18; --muted:#5C584C;
+    --blue:#3D6FA8; --blue-deep:#2F5A8C; --blue-pale:#DCE9F5; --blue-paler:#EAF2FA;
+    --yellow:#FFD81F; --yellow-soft:#FFF0A6; --beige:#F3E7C8; --line:#E2D5B4;
+    --card:#FFFDF6; --pink:#F7DFD2; --green:#DDEBD2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);min-height:100dvh;
+    font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,216,31,.16), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 90% 12%, rgba(61,111,168,.11), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(120,100,50,.022) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,100,50,.018) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg,var(--paper),var(--paper2));
+  }
+  .wrap{max-width:720px;margin:0 auto;
+    padding:30px 18px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .tag{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;
+    padding:6px 18px 6px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .tag .y{color:var(--yellow)}
+  h1{font-size:clamp(40px,11vw,60px);line-height:1.12;margin:16px 0 8px;font-weight:900;letter-spacing:.01em}
+  h1 .hl{color:var(--blue);position:relative;white-space:nowrap;z-index:0}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:.22em;background:var(--yellow);z-index:-1;border-radius:2px;transform:skewX(-12deg)}
+  .subtitle{font-size:clamp(18px,5vw,23px);font-weight:800;margin:0}
+  .intro{color:var(--muted);font-size:15.5px;font-weight:600;line-height:1.7;margin:10px 0 0}
+  .updated{display:inline-block;margin:14px 0 0;background:var(--yellow);border:2px solid var(--ink);
+    border-radius:999px;padding:5px 16px;font-weight:900;font-size:14.5px;
+    box-shadow:3px 3px 0 rgba(61,111,168,.3);font-variant-numeric:tabular-nums}
+
+  .hero{margin-top:24px;border:2px solid var(--ink);border-radius:22px;overflow:hidden;
+    box-shadow:5px 5px 0 rgba(61,111,168,.35);position:relative;background:var(--beige)}
+  .hero img{display:block;width:100%;height:clamp(210px,52vw,340px);object-fit:cover}
+  .hero .cap{position:absolute;left:14px;bottom:14px;background:var(--yellow);border:2px solid var(--ink);
+    border-radius:999px;padding:5px 14px;font-weight:900;font-size:13.5px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .stat{border:2px solid var(--ink);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:3px 3px 0 rgba(61,111,168,.3)}
+  .stat:nth-child(1){background:var(--blue-paler)} .stat:nth-child(2){background:var(--yellow-soft)} .stat:nth-child(3){background:var(--pink)}
+  .stat b{display:block;font-size:20px;font-weight:900}
+  .stat span{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+
+  .prep{margin-top:22px;border:2px solid var(--ink);border-radius:22px;background:var(--card);
+    box-shadow:5px 5px 0 rgba(61,111,168,.32);padding:18px}
+  .prep-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .prep-head .dtag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;
+    padding:4px 14px;font-weight:900;font-size:13px}
+  .prep h2{font-size:clamp(24px,6vw,30px);margin:10px 0 4px;font-weight:900;line-height:1.25}
+  .prep-sub{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.6}
+  .prep-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .prep-cat{appearance:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+    border-radius:14px;padding:10px 2px;min-height:48px;cursor:pointer;font:inherit;
+    font-size:15px;font-weight:900;box-shadow:2px 2px 0 rgba(61,111,168,.3);
+    transition:transform .1s ease,background .1s ease}
+  .prep-cat .chev{display:block;font-size:11px;line-height:1;margin-top:3px;color:var(--muted)}
+  .prep-cat[aria-expanded="true"]{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(61,111,168,.3)}
+  .prep-cat[aria-expanded="true"] .chev{color:var(--ink)}
+  .prep-cat:nth-child(1)[aria-expanded="true"]{background:var(--blue-pale)}
+  .prep-cat:nth-child(2)[aria-expanded="true"]{background:var(--yellow)}
+  .prep-cat:nth-child(3)[aria-expanded="true"]{background:var(--pink)}
+  .prep-cat:nth-child(4)[aria-expanded="true"]{background:var(--green)}
+  .prep-cat:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .prep-grid{margin-top:12px}
+  .prep-box[hidden]{display:none}
+  .prep-box{border:2px solid var(--ink);border-radius:16px;padding:14px 15px 12px}
+  .prep-box:nth-child(1){background:var(--blue-paler)}
+  .prep-box:nth-child(2){background:var(--yellow-soft)}
+  .prep-box:nth-child(3){background:var(--pink)}
+  .prep-box:nth-child(4){background:var(--green)}
+  .prep-box h3{margin:0 0 6px;font-size:17px;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .prep-box h3 .count{font-size:12px;font-weight:900;background:var(--card);border:1.5px solid var(--ink);
+    border-radius:999px;padding:2px 10px}
+  .prep-note{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.6;margin:10px 0 2px}
+  .wrow{display:flex;gap:10px;padding:8px 0;border-top:2px dashed rgba(27,27,24,.22)}
+  .wrow:first-of-type{border-top:none}
+  .wdate{flex:0 0 96px;font-weight:900;color:var(--blue-deep);font-size:14px;line-height:1.55}
+  .wrow p{margin:0;font-size:14.5px;font-weight:600;line-height:1.6}
+  .temp{font-weight:900;white-space:nowrap}
+  .prep-box ul{margin:0;padding:0;list-style:none}
+  .prep-box li{position:relative;padding:8px 0 8px 20px;font-size:14.5px;font-weight:600;line-height:1.6;
+    border-top:2px dashed rgba(27,27,24,.22)}
+  .prep-box li:first-child{border-top:none}
+  .prep-box li::before{content:"";position:absolute;left:1px;top:15px;width:9px;height:9px;border-radius:50%;
+    background:var(--yellow);border:2px solid var(--ink)}
+  .pack{display:grid;gap:8px;margin-top:10px}
+  .packitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;
+    font-size:14.5px;font-weight:700;line-height:1.5;color:var(--ink);cursor:pointer;
+    background:rgba(255,253,246,.8);border:1.5px solid var(--ink);border-radius:12px;padding:9px 11px}
+  .packitem .box{flex:none;width:20px;height:20px;margin-top:1px;border:2px solid var(--ink);border-radius:6px;
+    background:#fff;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900;line-height:1}
+  .packitem[aria-pressed="true"]{background:var(--green)}
+  .packitem[aria-pressed="true"] .box{background:var(--blue)}
+  .packitem[aria-pressed="true"] .box::after{content:"\2713"}
+  .packitem[aria-pressed="true"] .ptext{text-decoration:line-through;opacity:.65}
+  .psub{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:1px}
+  .packitem:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  @media (min-width:720px){
+    .prep{padding:22px}
+  }
+
+  .tabsbar{position:sticky;top:0;z-index:20;margin:26px -18px 0;padding:12px 18px 10px;
+    background:linear-gradient(180deg,rgba(251,244,228,.97),rgba(251,244,228,.92));
+    backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .tab{appearance:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+    border-radius:14px;padding:8px 2px 7px;min-height:52px;cursor:pointer;font:inherit;
+    box-shadow:2px 2px 0 rgba(61,111,168,.3);transition:transform .1s ease,background .1s ease}
+  .tab b{display:block;font-size:16px;font-weight:900;line-height:1.15}
+  .tab span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  .tab[aria-pressed="true"]{background:var(--blue);color:#fff;transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(61,111,168,.3)}
+  .tab[aria-pressed="true"] span{color:var(--yellow-soft)}
+  .tab:focus-visible,.navbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  .dayhead{margin:26px 0 4px}
+  .dayhead .dtag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;
+    padding:4px 14px;font-weight:900;font-size:13px}
+  .dayhead h2{font-size:clamp(27px,7vw,36px);margin:12px 0 6px;font-weight:900;line-height:1.25}
+  .dayhead p{margin:0;color:var(--muted);font-weight:600;font-size:15px;line-height:1.65}
+
+  .timeline{margin-top:20px;position:relative}
+  .timeline::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:3px;border-radius:2px;
+    background:repeating-linear-gradient(180deg,var(--blue) 0 7px,transparent 7px 13px);opacity:.55}
+  .stop{position:relative;padding-left:52px;margin-bottom:18px}
+  .stop .dot{position:absolute;left:8px;top:22px;width:25px;height:25px;border-radius:50%;
+    background:var(--yellow);border:2.5px solid var(--ink);z-index:1}
+  .stop:nth-child(even) .dot{background:var(--blue-pale)}
+  .card{border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:4px 4px 0 rgba(61,111,168,.32)}
+  .card img{display:block;width:100%;height:clamp(170px,46vw,250px);object-fit:cover;background:var(--beige)}
+  .card .body{padding:15px 17px 16px}
+  .stop:nth-child(4n+1) .card{background:var(--blue-paler)}
+  .stop:nth-child(4n+2) .card{background:var(--yellow-soft)}
+  .stop:nth-child(4n+3) .card{background:var(--pink)}
+  .stop:nth-child(4n)   .card{background:var(--green)}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:7px}
+  .time{font-size:19px;font-weight:900;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+  .kind{font-size:12px;font-weight:900;letter-spacing:.06em;background:var(--card);border:1.5px solid var(--ink);
+    border-radius:999px;padding:2px 10px}
+  .rate{font-size:12.5px;font-weight:800;background:var(--ink);color:var(--yellow);border-radius:999px;padding:3px 10px}
+  .status{font-size:12.5px;font-weight:900;background:var(--blue);color:#fff;border:1.5px solid var(--ink);
+    border-radius:999px;padding:2px 10px;flex:none;white-space:nowrap}
+  .status.pending,.status.wait{background:#B4552D}
+  .status.walkin{background:var(--card);color:var(--ink)}
+  .status.ticket{background:var(--yellow);color:var(--ink)}
+  .status.free{background:var(--green);color:var(--ink)}
+  .status.included{background:var(--blue-pale);color:var(--blue-deep)}
+  .status.consume{background:var(--pink);color:var(--ink)}
+  .status.notbooked{background:var(--card);color:#B4552D;border-style:dashed}
+  .card h3{margin:0 0 5px;font-size:20px;font-weight:900;line-height:1.35}
+  .card p{margin:0;font-size:15px;line-height:1.65;font-weight:600;color:#33302A}
+  .card{cursor:pointer}
+  .toggle{appearance:none;font:inherit;align-self:flex-start;margin-top:12px;cursor:pointer;
+    font-size:13.5px;font-weight:900;color:var(--blue-deep);background:var(--card);
+    border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px;
+    box-shadow:2px 2px 0 rgba(61,111,168,.3)}
+  .toggle:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(61,111,168,.3)}
+  .toggle:focus-visible,.mapsbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .detail{margin-top:12px;padding-top:12px;border-top:2px dashed rgba(27,27,24,.25)}
+  .detail p{font-size:14.5px}
+  .mapsbtn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;text-decoration:none;
+    background:var(--blue);color:#fff;font-weight:900;font-size:14.5px;
+    border:2px solid var(--ink);border-radius:999px;padding:8px 18px;
+    box-shadow:3px 3px 0 rgba(61,111,168,.35)}
+  .mapsbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(61,111,168,.35)}
+  .mapsbtn .pin-ico{color:var(--yellow);font-size:16px;line-height:1}
+
+  .daynav{display:flex;gap:12px;margin-top:30px}
+  .navbtn{flex:1;appearance:none;font:inherit;font-weight:900;font-size:16px;min-height:54px;cursor:pointer;
+    border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);
+    box-shadow:3px 3px 0 rgba(61,111,168,.3)}
+  .navbtn.next{background:var(--yellow)}
+  .navbtn:disabled{opacity:.35;box-shadow:none;cursor:default}
+  .navbtn:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(61,111,168,.3)}
+
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.8}
+  footer .rule{width:56px;height:5px;background:var(--yellow);border-radius:3px;margin:0 auto 14px;transform:skewX(-16deg)}
+
+  @media (min-width:720px){
+    .wrap{padding-top:52px}
+    .tabs{grid-template-columns:repeat(9,1fr)}
+    .card{display:flex}
+    .card img{flex:0 0 46%;width:46%;height:auto;min-height:210px}
+    .card .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .tab{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <span class="tag">Leo × 薇薇 <span class="y">河內 9 天</span></span>
+  <h1>聖誕<span class="hl">跨年</span>小蜜月</h1>
+  <p class="subtitle">河內 · 寧平 · 下龍灣</p>
+  <p class="intro">2026/12/24 – 2027/1/1，九天八夜。點上面的日期，看那一天去哪裡、吃什麼；點任一行程卡片，看備註細節和 Google Maps。出發前先看下方「出發前確認」。</p>
+  <p class="updated">最後更新：2026-12-22 11:15</p>
+
+  <figure class="hero" style="margin-left:0;margin-right:0">
+    <img src="assets/hero-halong.jpg" alt="下龍灣夕陽，石灰岩島嶼與遊船">
+    <figcaption class="cap">下龍灣夕陽</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><b>9 天 8 夜</b><span>12/24 – 1/1</span></div>
+    <div class="stat"><b>3 個地方</b><span>河內 · 寧平 · 下龍灣</span></div>
+    <div class="stat"><b>跨年煙火</b><span>還劍湖倒數</span></div>
+  </div>
+
+
+  <section class="prep" aria-label="出發前確認">
+    <div class="prep-head">
+      <div>
+        <span class="dtag">出發前確認</span>
+        <h2>天氣、穿著與攜帶清單</h2>
+        <p class="prep-sub">點類別展開查看，再點一次收起。</p>
+      </div>
+    </div>
+    <div class="prep-cats" role="group" aria-label="出發前確認類別">
+      <button class="prep-cat" type="button" aria-expanded="false" aria-controls="prep-weather">天氣<span class="chev" aria-hidden="true">▾</span></button>
+      <button class="prep-cat" type="button" aria-expanded="false" aria-controls="prep-clothing">穿著<span class="chev" aria-hidden="true">▾</span></button>
+      <button class="prep-cat" type="button" aria-expanded="false" aria-controls="prep-pack">攜帶清單<span class="chev" aria-hidden="true">▾</span></button>
+      <button class="prep-cat" type="button" aria-expanded="false" aria-controls="prep-main">主要事項<span class="chev" aria-hidden="true">▾</span></button>
+    </div>
+    <div class="prep-grid" id="prepBody">
+      <div class="prep-box" id="prep-weather" hidden>
+        <div class="wrow"><span class="wdate">12/24–12/25</span><p>可能毛毛雨，<span class="temp">15–19°C</span></p></div>
+        <div class="wrow"><span class="wdate">12/26–12/28</span><p>晴到多雲，清晨最冷 <span class="temp">11–13°C</span>，白天 <span class="temp">18–19°C</span></p></div>
+        <div class="wrow"><span class="wdate">12/29–1/1</span><p>回暖 <span class="temp">13–21°C</span>，大致乾燥</p></div>
+        <div class="wrow"><span class="wdate">跨年夜</span><p>約 <span class="temp">14–20°C</span>，外套穿好再出門倒數</p></div>
+        <p class="prep-note">12/20 查的預報，之後還會變，出發前再確認一次。</p>
+      </div>
+      <div class="prep-box" id="prep-clothing" hidden>
+        <ul>
+          <li>洋蔥式穿搭：薄長袖＋防風外套或輕羽絨，清晨、郵輪甲板和跨年夜最冷</li>
+          <li>好走的鞋：寧平爬山約 500 階，老城區步行也多</li>
+          <li>胡志明陵寢只看外觀，穿著輕鬆就好</li>
+          <li>泳衣可帶，郵輪按摩浴缸看天氣用</li>
+        </ul>
+      </div>
+      <div class="prep-box" id="prep-pack" hidden>
+        <h3>攜帶清單 <span class="count" id="packCount">已確認 0 / 11</span></h3>
+        <div class="pack" id="packList">
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">護照</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">eVisa 紙本＋手機存檔</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">機票資訊</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">信用卡＋少量越南盾現金<span class="psub">小費：寧平船夫每人 5 萬盾</span></span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">eSIM／漫遊</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">充電器＋行動電源</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">折疊傘</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">常備藥</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">盥洗用品</span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">郵輪過夜小包<span class="psub">大行李放飯店</span></span></button>
+          <button class="packitem" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="ptext">購物袋</span></button>
+        </div>
+        <p class="prep-note">勾選只在這次開啟有效，關閉頁面後會重置。</p>
+      </div>
+      <div class="prep-box" id="prep-main" hidden>
+        <div class="wrow"><span class="wdate">12/22 14:50 起</span><p>去程線上劃位</p></div>
+        <div class="wrow"><span class="wdate">12/24 10:30</span><p>Leo 剪髮，剪完直奔機場</p></div>
+        <div class="wrow"><span class="wdate">12/25 16:00–20:00</span><p>寧平一日遊供應商聯絡，確認集合地點</p></div>
+        <div class="wrow"><span class="wdate">12/27 16:00–21:00</span><p>下龍灣郵輪供應商聯絡，確認接送</p></div>
+        <div class="wrow"><span class="wdate">12/30 18:20</span><p>回程線上劃位（河內時間）</p></div>
+        <div class="wrow"><span class="wdate">12/31 跨年夜</span><p>晚餐後 19:30 MF Spa 按摩 60 分鐘，20:45 出發去還劍湖卡位，貴重物品貼身放</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabsbar" id="tabsbar">
+    <div class="tabs" id="tabs" role="group" aria-label="選擇日期"></div>
+  </div>
+
+  <section id="day" aria-live="polite"></section>
+
+  <div class="daynav">
+    <button class="navbtn" id="prevBtn" type="button">← 前一天</button>
+    <button class="navbtn next" id="nextBtn" type="button">下一天 →</button>
+  </div>
+
+  <footer>
+    <div class="rule"></div>
+    小呆同學整理 · 祝 Leo和薇薇旅途愉快
+  </footer>
+</main>
+
+<script src="assets/map_helpers.js"></script>
+<script>
+var DAYS = [
+ {date:"12/24", dow:"週四", title:"平安夜，抵達河內", intro:"下午出發，晚上用最愛的 Pizza 4P's 開場。",
+  stops:[
+   {t:"14:50", k:"交通", img:"eva-plane", alt:"長榮航空飛機起飛", h:"長榮 BR385 出發", p:"桃園機場第二航廈起飛，往河內。", d:"長榮航空，桃園機場第二航廈出發，飛行約 3 小時 25 分，河內比台灣慢 1 小時。", q:"Taoyuan International Airport Terminal 2"},
+   {t:"17:15", k:"交通", img:"hanoi-airport", alt:"河內內排國際機場航廈", h:"抵達河內", p:"內排國際機場落地，入境後前往老城區。", d:"內排機場第二航廈，入境後搭車進市區約 40–50 分鐘。", q:"Noi Bai International Airport Terminal 2, Hanoi"},
+   {t:"19:15", k:"住宿", img:"hotel", alt:"TrangTrang Central Hotel 門口街景", h:"飯店 check-in", p:"TrangTrang Central，老城區裡連住八晚，行李不用搬；12/28 郵輪上過夜一晚。", d:"TrangTrang Central，老城區，連住 8 晚；下龍灣那晚行李放飯店，只帶輕便行李上船。", q:"TrangTrang Central Hotel, 6B Luong Ngoc Quyen, Hanoi"},
+   {t:"20:30", k:"美食", img:"pizza4ps-lotte", alt:"Pizza 4P's 的布拉塔起司披薩", h:"Pizza 4P's Lotte Center 晚餐", p:"平安夜晚餐，Leo最愛的那一家。", rate:"★ 4.9 · 約 14,900 則", status:"已訂位 2 位", tone:"booked", d:"已訂位 2 位，平安夜晚餐，從飯店搭車約 20 分鐘。", q:"Pizza 4P's Lotte Center, Hanoi"}
+  ]},
+ {date:"12/25", dow:"週五", title:"聖誕節老城散步", intro:"睡到自然醒，蛋咖啡、文廟、火車街，慢慢走一整天。",
+  stops:[
+   {t:"10:00", k:"行前", img:"dong-money", alt:"在換匯櫃檯數越南盾紙鈔", h:"換錢", p:"先換好越南盾，今天開始花。", d:"老城區換匯，帶小鈔備用。", q:"Hanoi Old Quarter"},
+   {t:"10:39", k:"咖啡", img:"cafe-giang", alt:"Café Giảng 的蛋咖啡", h:"Café Giảng 蛋咖啡", p:"河內蛋咖啡的發源地，綿密奶泡配濃咖啡。", rate:"★ 4.4", status:"現場排隊／無需訂位", tone:"walkin", d:"蛋咖啡創始店，點熱蛋咖啡。喝完搭 Grab 去文廟，車程約 10 分鐘，不用走 20 分鐘。", q:"Cafe Giang, Hanoi"},
+   {t:"11:39", k:"景點", img:"temple-literature", alt:"河內文廟奎文閣", h:"文廟－國子監", p:"從 Café Giảng 搭 Grab 過來。越南第一所大學，千年古蹟，紅牆綠樹很出片。", status:"需門票", tone:"ticket", d:"越南第一所大學，門票現場買。", q:"Temple of Literature, Hanoi"},
+   {t:"12:39", k:"景點", img:"one-pillar", alt:"河內一柱寺", h:"一柱寺", p:"立在蓮花池上的一根柱子撐起整座寺。", status:"免費參觀", tone:"free", d:"蓮花池上的小寺，順路拍照。", q:"One Pillar Pagoda, Hanoi"},
+   {t:"13:00", k:"美食", img:"pho-10", alt:"Phở 10 Lý Quốc Sư 店面", h:"Pho 10 Ly Quoc Su 午餐", p:"老城區名店河粉，米其林必比登。", rate:"★ 4.1 · 約 12,870 則", status:"現場排隊／無需訂位", tone:"walkin", d:"米其林必比登河粉，現場排隊。", q:"Pho 10 Ly Quoc Su, Hanoi"},
+   {t:"14:02", k:"逛街", img:"dong-xuan", alt:"同春市場入口與攤位", h:"同春市場", p:"河內最大的市場，逛逛在地日常。", status:"免費參觀", tone:"free", d:"河內最大傳統市場，買伴手禮記得殺價。", q:"Dong Xuan Market, Hanoi"},
+   {t:"17:22", k:"景點", img:"train-street", alt:"河內火車街夜晚燈籠與鐵軌旁的咖啡座", h:"火車街", p:"17:40 和 18:10 兩班火車從身邊經過，燈籠夜景最美。", status:"消費入座", tone:"consume", d:"17:40、18:10 兩班火車從咖啡店旁經過，提早找店家座位，聽店家指揮靠牆。到場先問店家當天火車班次（店家時刻表與國鐵官方可能不同）。", q:"Hanoi Train Street"},
+   {t:"19:30", k:"美食", img:"bun-cha-ta", alt:"烤肉米線，炭烤豬肉配米線與生菜", h:"Bún Chả Ta 晚餐", p:"炭烤豬肉配米線，河內的代表味。", rate:"★ 4.4 · 約 5,500 則", status:"現場排隊／無需訂位", tone:"walkin", d:"烤肉米線晚餐，河內代表味。", q:"Bun Cha Ta, Hanoi"},
+   {t:"20:30", k:"逛街", img:"bad-habits", alt:"Bad Habits 河內店內，街頭風服飾與品牌牆面", h:"Bad Habits - Bad Rabbit Store", p:"聖誕夜逛服飾店，越南在地街頭品牌。", rate:"★ 4.8 · 約 26 則", status:"免費參觀", tone:"free", d:"服飾店，4D Đinh Liệt，老城區，營業至 22:30。逛完早點回飯店，明天要早起跟團。", q:"Bad Habits Bad Rabbit Store, 4D Dinh Liet, Hanoi"}
+  ]},
+ {date:"12/26", dow:"週六", title:"寧平一日遊", intro:"全程唯一早起的一天：古都、遊船、爬山看夕陽。",
+  stops:[
+   {t:"07:00", k:"集合", img:"old-quarter", alt:"河內老城區街道", h:"寧平一日遊集合", p:"老城區集合出發，含自助午餐。", status:"行程包含（含午餐）", tone:"included", d:"07:00 老城區集合點（供應商前一天 16:00–20:00 聯繫確認）。華閭古都騎腳踏車、長安遊船約 1 小時 45 分（船夫小費每人 50,000 越南盾另付）、臥龍山爬約 500 階看全景，含自助午餐，19:00–19:30 回河內。穿好走的鞋。", q:"Hanoi Old Quarter"},
+   {t:"上午", k:"景點", img:"hoa-lu", alt:"華閭古都廟宇入口", h:"華閭古都", p:"越南千年前的首都，廟宇依山而建。", status:"行程包含", tone:"included", d:"華閭古都，騎腳踏車逛古都遺跡。", q:"Hoa Lu Ancient Capital, Ninh Binh"},
+   {t:"中午", k:"景點", img:"ninh-binh", alt:"長安遊船穿行石灰岩山水之間", h:"長安遊船", p:"小船穿過石灰岩洞穴，陸上版下龍灣。", status:"行程包含", tone:"included", d:"長安遊船約 1 小時 45 分，船夫小費每人 50,000 越南盾另付。", q:"Trang An, Ninh Binh"},
+   {t:"下午", k:"景點", img:"mua-cave", alt:"臥龍山山頂的石龍與寧平全景", h:"臥龍山（Mua Cave）", p:"爬上山頂看整片寧平稻田與河流。", status:"行程包含", tone:"included", d:"臥龍山爬約 500 階，山頂看寧平全景，穿好走的鞋。", q:"Mua Cave, Ninh Binh"},
+   {t:"19:00", k:"交通", img:"shopping", alt:"河內老城區傍晚街道", h:"返回河內", p:"約 19:00–19:30 回到老城區。", d:"19:00–19:30 回到老城區。", q:"Hanoi Old Quarter"},
+   {t:"19:30", k:"美食", img:"hong-hoais", alt:"Hong Hoai's 的越南料理滿桌", h:"Hong Hoai's Restaurant 晚餐", p:"玩累了一天，用一桌越南菜補回來。", rate:"★ 4.9 · 約 26,500 則", status:"訂位確認中", tone:"pending", d:"回河內後晚餐，家庭式越南菜。", q:"Hong Hoai's Restaurant, Hanoi"}
+  ]},
+ {date:"12/27", dow:"週日", title:"歷史、按摩與西湖夕陽", intro:"陵寢、歐巴馬烤肉米線、教堂，下午 Yohe Spa 按摩，傍晚西湖邊順路逛 MAY。",
+  stops:[
+   {t:"10:30", k:"景點", img:"mausoleum", alt:"胡志明陵寢與巴亭廣場", h:"胡志明陵寢", p:"不早起，10:30 到，只看陵寢外觀和巴亭廣場，不進館內。", status:"免費參觀", tone:"free", d:"只在外面看陵寢和巴亭廣場、拍照，不進館內，不用排隊安檢，也不用早起。看完往午餐方向走。", q:"Ho Chi Minh Mausoleum, Hanoi"},
+   {t:"12:00", k:"美食", img:"bun-cha-obama", alt:"Bún Chả Hương Liên 店面招牌", h:"Bún Chả Hương Liên 午餐", p:"歐巴馬和波登吃過的烤肉米線，就是這家。", rate:"★ 4.1 · 約 12,400 則", status:"現場排隊／無需訂位", tone:"walkin", d:"歐巴馬吃過的烤肉米線。", q:"Bun Cha Huong Lien, Hanoi"},
+   {t:"13:09", k:"景點", img:"hoa-lo", alt:"火爐監獄博物館內的牢房場景", h:"火爐監獄", p:"法國殖民時期的監獄，現在是博物館。", status:"需門票", tone:"ticket", d:"法國殖民時期監獄博物館。", q:"Hoa Lo Prison, Hanoi"},
+   {t:"14:15", k:"景點", img:"cathedral", alt:"河內聖若瑟主教座堂", h:"聖若瑟主教座堂", p:"老城區的哥德式教堂，周邊咖啡店慢慢逛。", status:"免費參觀", tone:"free", d:"聖若瑟主教座堂，哥德式建築，周邊咖啡店多。", q:"St Joseph's Cathedral, Hanoi"},
+   {t:"15:30", k:"美食", img:"banh-mi-25", alt:"Banh Mi 25 的越式法國麵包", h:"Banh Mi 25 下午茶", p:"老城區人氣法國麵包，下午茶剛剛好。", rate:"★ 4.5 · 約 17,200 則", status:"現場排隊／無需訂位", tone:"walkin", d:"法國麵包名店，外帶邊走邊吃。吃完搭車去 Yohe Spa。", q:"Banh Mi 25, Hanoi"},
+   {t:"16:30", k:"Spa", img:"yohe-spa", alt:"Yohe Spa 店內白色沙發與金色招牌", h:"Yohe Spa 按摩 60 分鐘", p:"薇薇推薦的按摩，下午按完再去西湖邊。", rate:"★ 4.9 · 約 369 則", status:"尚未預約", tone:"notbooked", d:"43a Giảng Võ，營業 08:30–21:00。按摩 60 分鐘，約 17:30 結束。這趟共三次按摩：12/27 Yohe、12/29 Orient、12/31 MF，隔天一次。", q:"Yohe Spa, 43a Giang Vo, Hanoi"},
+   {t:"17:45", k:"景點", img:"west-lake", alt:"西湖夕陽與鎮國寺剪影", h:"西湖夕陽", p:"按摩後往西湖，晚餐前順路看湖邊傍晚。", status:"免費參觀", tone:"free", d:"河內最大的湖，傍晚湖邊散步，順路往 MAY 和晚餐方向走。", q:"West Lake, Hanoi"},
+   {t:"18:10", k:"逛街", img:"may-kitchenware", alt:"MAY KITCHENWARE 店面，櫥窗擺著陶器餐具", h:"MAY KITCHENWARE", p:"西湖邊的廚具家品店，今天縮短停留，快速挑陶器餐具。", rate:"★ 3.5 · 約 539 則", status:"免費參觀", tone:"free", d:"廚具家品店，80 Yên Phụ，西湖邊，營業至 21:00。停留約 25 分鐘，再回老城區吃晚餐。", q:"MAY KITCHENWARE, 80 Yen Phu, Hanoi"},
+   {t:"18:45", k:"逛街", img:"old-quarter", alt:"河內老城區店家街道", h:"河內老城區", p:"傍晚回老城區散步，往晚餐方向走。", status:"免費參觀", tone:"free", d:"三十六古街逛街。", q:"Hanoi Old Quarter"},
+   {t:"19:30", k:"美食", img:"met-restaurant", alt:"MẸT 越南料理拼盤", h:"MẸT 越南料理晚餐", p:"評價數超高的越南菜，拼盤一次吃齊。", rate:"★ 4.9 · 約 34,700 則", status:"訂位確認中", tone:"pending", d:"越南料理晚餐，拼盤一次吃齊。晚餐後順路還劍湖棲旭橋拍夜景；回程經過河內歌劇院夜景拍照。", q:"MET Vietnamese Restaurant, Hanoi"}
+  ]},
+ {date:"12/28", dow:"週一", title:"下龍灣郵輪 Day 1", intro:"上船過夜：午餐、驚訝洞、海上夕陽。",
+  stops:[
+   {t:"08:15", k:"交通", img:"ambassador-cruise", alt:"Ambassador 郵輪航行在下龍灣", h:"出發下龍灣", p:"搭 Ambassador 郵輪，兩天一夜。", status:"行程包含", tone:"included", d:"08:15 出發（供應商前一天 16:00–21:00 聯繫確認接送），車程約 2.5 小時。Ambassador 郵輪午餐、驚訝洞、甲板夕陽、晚餐，船上過夜，只帶輕便行李。", q:"Ambassador Cruise, Ha Long Bay"},
+   {t:"中午", k:"郵輪", img:"hero-halong", alt:"下龍灣石灰岩島嶼與遊船", h:"船上午餐", p:"邊吃午餐邊看石灰岩島嶼從窗外經過。", status:"行程包含", tone:"included", d:"郵輪午餐，邊吃邊看石灰岩島嶼從窗外經過。", q:"Ha Long Bay"},
+   {t:"下午", k:"景點", img:"sung-sot", alt:"驚訝洞內巨大的鐘乳石洞穴", h:"驚訝洞", p:"下龍灣最大的洞穴，裡面像一座地下宮殿。", status:"行程包含", tone:"included", d:"驚訝洞，下龍灣最大的洞穴，跟著導覽走。", q:"Sung Sot Cave, Ha Long Bay"},
+   {t:"傍晚", k:"郵輪", img:"hero-halong", alt:"下龍灣海上夕陽", h:"夕陽、晚餐、船上過夜", p:"在甲板看夕陽沉進海裡，今晚睡在海上。", status:"行程包含", tone:"included", d:"甲板看夕陽、晚餐，今晚睡在海上。", q:"Ha Long Bay"}
+  ]},
+ {date:"12/29", dow:"週二", title:"郵輪 Day 2，回河內", intro:"太極、Ti Top 島，下午回河內按摩吃晚餐。",
+  stops:[
+   {t:"早上", k:"郵輪", img:"hero-halong", alt:"下龍灣清晨海面與島嶼", h:"甲板太極", p:"在海上醒來，甲板上打太極看日出。", status:"行程包含", tone:"included", d:"日出太極，在海上醒來。", q:"Ha Long Bay"},
+   {t:"上午", k:"景點", img:"ti-top", alt:"Ti Top 島空拍，綠島與沙灘", h:"Ti Top 島", p:"登上觀景台，下龍灣全景一次收齊。", status:"行程包含", tone:"included", d:"Ti Top 島登觀景台，下龍灣全景一次收齊。", q:"Ti Top Island, Ha Long Bay"},
+   {t:"中午", k:"郵輪", img:"ambassador-cruise", alt:"Ambassador 郵輪", h:"早午餐、返回港口", p:"吃完早午餐，搭車回河內。", status:"行程包含", tone:"included", d:"早午餐後 10:30 離船，搭車返回河內，下午抵達。", q:"Ambassador Cruise, Ha Long Bay"},
+   {t:"18:45", k:"美食", img:"hoangs", alt:"Hoang's Restaurant 的越南春捲與料理", h:"Hoang's Restaurant 輕晚餐", p:"回到老城區，輕鬆吃一餐。", rate:"★ 4.9 · 約 35,900 則", status:"已訂位 2 位", tone:"booked", d:"回到老城區，輕晚餐，已訂位 2 位。", q:"Hoang's Restaurant, Hanoi"},
+   {t:"20:30", k:"Spa", img:"orient-spa", alt:"Orient Spa 按摩床與毛巾花", h:"Orient Spa", p:"郵輪回來最需要的一次按摩。", rate:"★ 4.9 · 約 4,500 則", status:"尚未預約", tone:"notbooked", d:"郵輪回來按摩放鬆。", q:"Orient Spa, Hanoi"}
+  ]},
+ {date:"12/30", dow:"週三", title:"慢活河內", intro:"咖啡、鎮國寺，下午龍編橋＋陶瓷壁畫街，晚上吃大餐。",
+  stops:[
+   {t:"10:00", k:"咖啡", img:"hidden-alley", alt:"Hidden Alley 咖啡店內，紅磚牆與旋轉樓梯", h:"Hidden Alley 咖啡", p:"薇薇推薦的巷弄咖啡，藏在還劍湖邊的小巷裡，慢慢喝。", rate:"★ 4.7 · 約 812 則", status:"現場排隊／無需訂位", tone:"walkin", d:"薇薇推薦。9B Báo Khánh，還劍湖西側，營業 08:00–00:00。喝完往北去鎮國寺。", q:"Hidden Alley Cafe, 9B Bao Khanh, Hanoi"},
+   {t:"11:30", k:"景點", img:"tran-quoc", alt:"西湖畔的鎮國寺紅色寶塔", h:"鎮國寺", p:"西湖邊最古老的寺廟，紅塔倒映湖面。", status:"免費參觀", tone:"free", d:"西湖邊最古老的佛寺。", q:"Tran Quoc Pagoda, Hanoi"},
+   {t:"13:00", k:"美食", img:"tungs-kitchen", alt:"Tung's Kitchen 的越南家常料理", h:"Tung's Kitchen 午餐", p:"像在越南人家裡吃飯的家常味。", rate:"★ 4.9 · 約 23,000 則", status:"現場排隊／無需訂位", tone:"walkin", d:"午餐，吃完下午去龍編橋＋陶瓷壁畫街。", q:"Tung's Kitchen, Hanoi"},
+   {t:"14:00", k:"景點", img:"long-bien", alt:"陶瓷馬賽克壁畫牆，拼出龍編橋的鋼架圖案", h:"龍編橋＋陶瓷壁畫街", p:"百年鋼橋配上延綿數公里的陶瓷馬賽克壁畫，散步拍照剛剛好。", status:"免費參觀", tone:"free", d:"從 Tung's Kitchen 搭車往北約 10 分鐘。沿著壁畫街慢慢走、拍照，再上龍編橋看紅河；15:30 回老城區 Chè 4 Mùa 下午茶，傍晚再去晚餐。", q:"Hanoi Ceramic Mosaic Mural, Long Bien Bridge"},
+   {t:"15:30", k:"甜品", img:"che-4-mua", alt:"越式甜品 chè，椰奶配豆類與果凍", h:"Chè 4 Mùa 下午茶", p:"越式甜湯 chè，冰涼甜蜜，下午茶剛剛好。", status:"現場排隊／無需訂位", tone:"walkin", d:"越南甜品 chè，老城區 Hàng Cân，步行去晚餐順路。", q:"Che 4 Mua, Hang Can, Hanoi"},
+   {t:"18:30", k:"美食", img:"hanoi-food-culture", alt:"Hanoi Food Culture 的越南料理滿桌", h:"Hanoi Food Culture 晚餐", p:"今晚的大餐。", rate:"★ 4.9 · 約 5,100 則", status:"已訂位 2 位", tone:"booked", d:"晚餐，已訂位 2 位。", q:"Hanoi Food Culture, 60 Phat Loc, Hanoi"}
+  ]},
+ {date:"12/31", dow:"週四", title:"跨年夜", intro:"甜品、老城區自由逛、Pizza，晚餐後按摩，再去還劍湖倒數迎新年。",
+  stops:[
+   {t:"11:00", k:"逛街", img:"old-quarter", alt:"河內老城區街道店家", h:"河內老城區", p:"最後完整逛老城的一天。", status:"免費參觀", tone:"free", d:"最後逛街採買。", q:"Hanoi Old Quarter"},
+   {t:"12:02", k:"甜品", img:"trang-tien-icecream", alt:"Kem Tràng Tiền 冰淇淋店前舉著兩支霜淇淋", h:"Trang Tien Ice cream 冰淇淋", p:"薇薇推薦的老字號冰淇淋，1958 年開到現在。", rate:"★ 4.4 · 約 12,705 則", status:"現場排隊／無需訂位", tone:"walkin", d:"薇薇推薦。44 Tràng Tiền，還劍湖南邊，營業 08:00–23:00。", q:"Kem Trang Tien, 44 Trang Tien, Hanoi"},
+   {t:"13:30", k:"美食", img:"red-bean", alt:"Red Bean Ma May 餐廳門面", h:"Red Bean Ma May 午餐", p:"現代越南菜，離飯店步行就到。", rate:"★ 4.9 · 約 1,688 則", status:"訂位確認中", tone:"pending", d:"午餐，現代越南菜，吃完下午老城區自由逛。", q:"Red Bean Ma May, Hanoi"},
+   {t:"14:36", k:"逛街", img:"shopping", alt:"河內老城區街道與紀念品店", h:"老城區自由逛", p:"午餐後不排固定行程，老城區隨意逛、買伴手禮，傍晚再去吃 Pizza。", status:"免費參觀", tone:"free", d:"自由時間：老城區隨意逛，15:41 三十六古街，17:30 Pizza 4P's Hoang Thanh 晚餐。", q:"Hanoi Old Quarter"},
+   {t:"15:41", k:"逛街", img:"36-streets", alt:"三十六古街的銀器街店家", h:"三十六古街", p:"每條街賣一種東西的老城區精華。", status:"免費參觀", tone:"free", d:"傍晚散步，每條街賣一種東西。", q:"36 Streets, Hanoi Old Quarter"},
+   {t:"17:30", k:"美食", img:"pizza4ps-hoangthanh", alt:"Pizza 4P's 的窯烤披薩爐", h:"Pizza 4P's Hoang Thanh 晚餐", p:"跨年晚餐，第二次的 Pizza 4P's，不同分店。", rate:"★ 4.9 · 約 12,000 則", status:"已訂位", tone:"booked", d:"已訂位 2 位，跨年夜提早吃。吃完 19:30 去 MF Spa 按摩 60 分鐘。", q:"Pizza 4P's Hoang Thanh, Hanoi"},
+   {t:"19:30", k:"Spa", img:"mf-spa", alt:"MF Spa Hanoi 藍色按摩房與花瓣浴缸", h:"MF Spa Hanoi 按摩 60 分鐘", p:"晚餐後按摩放鬆，按完直接去還劍湖跨年。", rate:"★ 4.9 · 約 4,355 則", status:"尚未預約", tone:"notbooked", d:"11 Báo Khánh，營業 09:30–01:00。按摩 60 分鐘，約 20:30 結束，20:45 出發去還劍湖。", q:"MF Spa Hanoi, 11 Bao Khanh, Hanoi"},
+   {t:"20:45", k:"散步", img:"hoan-kiem-night", alt:"還劍湖夜景與龜塔燈光倒影", h:"20:45 出發去跨年", p:"按摩完步行往還劍湖，龜塔夜裡亮著燈。", status:"免費參觀", tone:"free", d:"20:45 從 MF Spa 出發往東京義塾廣場。人潮多，貴重物品顧好，約好走散集合點。", q:"Hoan Kiem Lake, Hanoi"},
+   {t:"21:00", k:"跨年", img:"countdown", alt:"還劍湖上空的跨年煙火與紅色棲旭橋", h:"東京義塾廣場跨年倒數", p:"和整座城市一起倒數，午夜煙火迎接 2027。", status:"免費參觀", tone:"free", d:"東京義塾廣場，午夜煙火，結束後步行回飯店。", q:"Dong Kinh Nghia Thuc Square, Hanoi"}
+  ]},
+ {date:"1/1", dow:"週五", title:"新年第一天，回家", intro:"睡飽、午餐、最後採買，下午去機場。",
+  stops:[
+   {t:"12:00", k:"美食", img:"hanoi-corner", alt:"Hanoi Corner 的越南料理", h:"Hanoi Corner Restaurant 午餐", p:"新年第一餐，老城區步行可達。", rate:"★ 4.9 · 約 12,200 則", status:"訂位確認中", tone:"pending", d:"午餐＋最後購物，退房後行李先寄飯店。伴手禮：Star Kitchen 名產店（5.0星約1,921則）。", q:"Hanoi Corner Restaurant, Hanoi"},
+   {t:"下午", k:"逛街", img:"shopping", alt:"老城區紀念品店街道", h:"老城區最後購物", p:"伴手禮最後補齊。", status:"免費參觀", tone:"free", d:"老城區最後採買，15:30 出發去機場。", q:"Hanoi Old Quarter"},
+   {t:"15:30", k:"交通", img:"airport-depart", alt:"機場出境大廳人潮", h:"出發機場", p:"提前出發，往內排機場。", d:"15:30 出發，車程約 40–50 分鐘到內排機場。", q:"Noi Bai International Airport, Hanoi"},
+   {t:"18:20", k:"交通", img:"eva-plane", alt:"長榮航空飛機起飛", h:"長榮 BR386 出發", p:"河內第二航廈起飛，回家。", d:"長榮航空，河內第二航廈出發，21:55 抵桃園第二航廈。", q:"Noi Bai International Airport Terminal 2, Hanoi"},
+   {t:"21:55", k:"交通", img:"taoyuan", alt:"桃園國際機場航廈內部", h:"抵達桃園", p:"小蜜月結束，帶著滿滿照片回家。", d:"21:55 抵桃園第二航廈，小蜜月結束。", q:"Taoyuan International Airport Terminal 2"}
+  ]}
+];
+
+var tabsEl = document.getElementById("tabs");
+var dayEl = document.getElementById("day");
+var prevBtn = document.getElementById("prevBtn");
+var nextBtn = document.getElementById("nextBtn");
+var current = 0;
+
+DAYS.forEach(function(d, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "tab";
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = "<b>" + d.date + "</b><span>" + d.dow + "</span>";
+  b.addEventListener("click", function(){ show(i, true); });
+  tabsEl.appendChild(b);
+});
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function show(i, scroll){
+  current = i;
+  var d = DAYS[i];
+  Array.prototype.forEach.call(tabsEl.children, function(b, j){
+    b.setAttribute("aria-pressed", j === i ? "true" : "false");
+  });
+  var html = '<div class="dayhead"><span class="dtag">' + d.date + " " + d.dow +
+    ' · 第 ' + (i+1) + ' 天</span><h2>' + esc(d.title) + '</h2><p>' + esc(d.intro) + '</p></div>';
+  html += '<div class="timeline">';
+  d.stops.forEach(function(s, j){
+    var maps = (window.MapHelpers && s.q) ? MapHelpers.mapsSearchUrl({label: s.q}) : null;
+    html += '<div class="stop"><span class="dot"></span><article class="card">' +
+      '<img src="assets/' + s.img + '.jpg" alt="' + esc(s.alt) + '" loading="lazy">' +
+      '<div class="body"><div class="meta"><span class="time">' + s.t + '</span>' +
+      '<span class="kind">' + s.k + '</span>' +
+      (s.rate ? '<span class="rate">' + s.rate + '</span>' : '') +
+      (s.status ? '<span class="status' + (s.tone ? ' ' + s.tone : '') + '">' + s.status + '</span>' : '') +
+      '</div><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p>' +
+      '<button class="toggle" type="button" aria-expanded="false" aria-controls="detail-' + i + '-' + j + '">細節與地圖 ▾</button>' +
+      '<div class="detail" id="detail-' + i + '-' + j + '" hidden>' +
+      (s.d ? '<p>' + esc(s.d) + '</p>' : '') +
+      (maps ? '<a class="mapsbtn" href="' + maps + '" target="_blank" rel="noopener"><span class="pin-ico">◎</span>在 Google Maps 開啟</a>' : '') +
+      '</div></div></article></div>';
+  });
+  html += '</div>';
+  dayEl.innerHTML = html;
+  prevBtn.disabled = i === 0;
+  nextBtn.disabled = i === DAYS.length - 1;
+  prevBtn.textContent = i === 0 ? "← 前一天" : "← " + DAYS[i-1].date;
+  nextBtn.textContent = i === DAYS.length - 1 ? "下一天 →" : DAYS[i+1].date + " →";
+  if (scroll) {
+    /* Land on the new day's header, just below the sticky tabs, so its
+       first stop is visible. Measure from #day, not the tabs bar: once
+       stuck, the tabs bar's rect top is 0, so rect.top + scrollY would
+       just return the current scroll position and never move. Jump
+       instantly (a day switch is a page change, not a scroll). */
+    var tabsbar = document.getElementById("tabsbar");
+    var y = dayEl.getBoundingClientRect().top + window.scrollY
+            - tabsbar.offsetHeight - 14;
+    var root = document.documentElement;
+    var prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, y));
+    root.style.scrollBehavior = prevBehavior;
+  }
+}
+
+prevBtn.addEventListener("click", function(){ if (current > 0) show(current - 1, true); });
+nextBtn.addEventListener("click", function(){ if (current < DAYS.length - 1) show(current + 1, true); });
+
+/* Tap a card (or its toggle pill) to expand/collapse its detail + maps link.
+   The maps link itself must not toggle. */
+dayEl.addEventListener("click", function(ev){
+  if (ev.target.closest("a")) return;
+  var card = ev.target.closest(".card");
+  if (!card) return;
+  var detail = card.querySelector(".detail");
+  var toggle = card.querySelector(".toggle");
+  if (!detail || !toggle) return;
+  var open = detail.hidden;
+  detail.hidden = !open;
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  toggle.textContent = open ? "收起 ▴" : "細節與地圖 ▾";
+});
+
+/* During the trip, open on today's plan. */
+var start = 0, now = new Date();
+var tripStart = new Date(2026, 11, 24), tripEnd = new Date(2027, 0, 1, 23, 59);
+if (now >= tripStart && now <= tripEnd) {
+  start = Math.min(8, Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - tripStart) / 86400000));
+}
+show(start, false);
+
+/* 出發前確認：四個類別點選，預設全部收起；點一個只展開那一格，
+   再點一次收起。攜帶清單勾選只存在這次開啟（in-memory），不做持久化。 */
+var prepCats = document.querySelectorAll(".prep-cat");
+Array.prototype.forEach.call(prepCats, function(cat){
+  cat.addEventListener("click", function(){
+    var panel = document.getElementById(cat.getAttribute("aria-controls"));
+    var willOpen = panel.hidden;
+    Array.prototype.forEach.call(prepCats, function(c){
+      document.getElementById(c.getAttribute("aria-controls")).hidden = true;
+      c.setAttribute("aria-expanded", "false");
+      c.querySelector(".chev").textContent = "\u25be";
+    });
+    if (willOpen) {
+      panel.hidden = false;
+      cat.setAttribute("aria-expanded", "true");
+      cat.querySelector(".chev").textContent = "\u25b4";
+    }
+  });
+});
+
+var packItems = document.querySelectorAll("#packList .packitem");
+var packCount = document.getElementById("packCount");
+Array.prototype.forEach.call(packItems, function(item){
+  item.addEventListener("click", function(){
+    var on = item.getAttribute("aria-pressed") !== "true";
+    item.setAttribute("aria-pressed", on ? "true" : "false");
+    var done = document.querySelectorAll('#packList .packitem[aria-pressed="true"]').length;
+    packCount.textContent = "已確認 " + done + " / " + packItems.length;
+  });
+});
+
+</script>
+</body>
+</html>

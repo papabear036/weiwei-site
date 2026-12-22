@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>〈不要拌〉發行追蹤</title>
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#faf1dc; --bg2:#f6e7c8; --ink:#191919; --muted:#6b6257;
+    --card:#fff8ea; --line:#ecd9b4;
+    --purple:#3D6FA8; --blue:#3D6FA8; --green:#3D6FA8; --orange:#3D6FA8; --yellow:#FFD400;
+    --done:#1e9e6a; --doing:#d99a06; --todo:#9a8a72; --late:#d64541;
+  }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:
+      radial-gradient(560px 300px at 85% -60px, #ffe3ae 0%, transparent 65%),
+      radial-gradient(480px 280px at -80px 320px, #f7dcc0 0%, transparent 65%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 28px);
+  }
+  main{max-width:760px;margin:0 auto;padding:26px 16px 8px;}
+  h1{font-size:clamp(28px,7vw,40px);margin:0;letter-spacing:.02em;line-height:1.2;font-weight:900;color:#191919;background:linear-gradient(transparent 72%,#FFD400 72%,#FFD400 92%,transparent 92%);display:inline-block;}
+  .sub{color:var(--muted);margin:8px 2px 0;font-size:15px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
+  .chip{background:#fff3d6;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;}
+  .chip.hot{background:#FFD400;border-color:#191919;color:#191919;font-weight:800;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:0 6px 20px rgba(160,110,40,.10);}
+  .panel h2{margin:0 0 4px;font-size:17px;font-weight:900;color:#191919;}
+  .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .pct{font-size:44px;font-weight:900;line-height:1;color:#3D6FA8;}
+  .count{color:var(--muted);font-size:15px;}
+  .bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#f0dfba;margin-top:14px;}
+  .seg{height:100%;}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--muted);}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+  .today{background:linear-gradient(135deg,#fff0cf,#ffe2b8);border:1px solid #f2cf92;}
+  .today ul{margin:10px 0 0;padding:0;list-style:none;}
+  .today li{padding:9px 0;border-top:1px dashed #ecc98c;font-size:15.5px;line-height:1.5;}
+  .today li:first-child{border-top:0;}
+  .today b{color:#3D6FA8;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px;}
+  .filters button{
+    min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;
+    border:1.5px solid #e3c893;background:#fff8ea;color:var(--ink);
+    font:inherit;font-size:15px;font-weight:600;
+  }
+  .filters button[aria-pressed="true"]{background:#3D6FA8;border-color:#3D6FA8;color:#fff;}
+  section.stage{margin-top:26px;}
+  .stage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .stage-tag{color:#fff;font-weight:700;border-radius:12px;padding:7px 14px;font-size:16px;}
+  .stage-range{color:var(--muted);font-size:14px;font-weight:600;}
+  .stage-prog{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted);}
+  .rows{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:12px;overflow:hidden;box-shadow:0 6px 20px rgba(160,110,40,.08);}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid #f3e4c2;}
+  .row:first-child{border-top:0;}
+  .row.is-today{background:#fff0cf;}
+  .row.is-late{background:#fdecea;}
+  .row.is-late .date{color:#b02a26;}
+  .date{flex:0 0 58px;font-weight:800;font-size:15px;padding-top:1px;white-space:nowrap;}
+  .date small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px;}
+  .row.is-today .date{color:#3D6FA8;}
+  .body{flex:1;min-width:0;}
+  .title{font-size:15.5px;line-height:1.5;font-weight:600;}
+  .row.done .title{color:#a08b6d;}
+  .meta{color:var(--muted);font-size:13.5px;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .imp{background:#d64541;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;}
+  .today-tag{background:#FFD400;color:#191919;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;}
+  .status{flex:0 0 auto;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;margin-top:1px;white-space:nowrap;}
+  .s-done{background:#dff3e7;color:#14714a;}
+  .s-doing{background:#fdf0c4;color:#8a5f00;}
+  .s-todo{background:#efe7d6;color:#7d6c52;}
+  .s-late{background:#fbe0de;color:#b02a26;}
+  .empty{padding:22px 16px;color:var(--muted);text-align:center;font-size:15px;}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;}
+  @media (max-width:420px){
+    .date{flex-basis:50px;font-size:14px;}
+    .row{padding:13px 13px;gap:10px;}
+    .status{padding:4px 9px;font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>〈不要拌〉發行追蹤</h1>
+  <p class="sub">薇薇 Wei Wei · 第二首單曲 · 製作到上架宣傳一頁看完</p>
+  <div class="chips">
+    <span class="chip">今天 12/22（二）</span>
+    <span class="chip hot">距離 1/22 正式上架還有 31 天</span>
+    <span class="chip">最後更新：2026-12-22 08:41</span>
+  </div>
+
+  <div class="panel">
+    <div class="big"><span class="pct" id="pct"></span><span class="count" id="count"></span></div>
+    <div class="bar" id="bar" role="img" aria-label="整體進度條"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="panel today">
+    <h2>今天（12/22）六項待辦＋晚上 V3 線上討論；宣傳 _01 已拍完</h2>
+    <ul>
+      <li><b>昨天已完成：</b>不要拌宣傳Reels_01 - 拍攝；〈不要拌〉宇丞提供 V3 提案。</li>
+      <li><b>今天 12/22（二）：</b>薇薇從封面 30 張挑 15 張優先調色；宇丞提供演員名單和報價；張凱提供修改後 Vocal Track；腳本 V3 Final 最終確認；舞步確認；不要拌宣傳 Reels_02 拍攝。</li>
+      <li><b>今晚行事曆：</b>21:00–21:30 與宇丞線上討論 V3。</li>
+      <li><b>接下來：</b>12/23 薇薇最終確認 Vocal Track；12/23 不要拌宣傳 Reels_01_02 出國前剪輯完成並設定 IG 自動發布（_01 12/26 發布、_02 12/30 發布，12/24 出國前剪好並設定；_03 1/2 回國後處理）；12/25 張凱開始混音（12/25–12/31）、板板開始調色 15 張；12/26 宣傳 Reels_01 發布；12/27 晚上板板交調色版 15 張、薇薇選 10 張修圖；12/28 板板開始修圖 10 張；12/30 宣傳 Reels_02 發布；12/31 張凱交付混音 V1。</li>
+      <li><b>封面時程：</b>12/20 薇薇選好 30 張給板板（完成）→ 12/22 薇薇從 30 張挑 15 張優先調色 → 12/25 板板開始調色 15 張 → 12/27 晚上板板交調色版 15 張 → 12/27 薇薇從 15 張選好 10 張修圖 → 12/28 板板開始修圖 10 張 → 1/2 板板交修圖版 10 張、封面 IG 投票（1/2–1/6）→ 1/6 板板給其餘 15 張調色版、投票截止選定 → 1/7 封面轉格式 → 1/8 遞交母帶／封面給發行商。</li>
+      <li><b>Reels 發布排程：</b>宣傳 _01–_04 連續集中火力 12/26、12/30、1/2、1/6；1/9 CRAB PLAY；1/13 遊戲介紹；宇丞第1支 1/16；1/20 吉他彈唱；1/22 單曲＋MV 上架；1/27 國防舞會；宇丞第2支 1/30；宇丞第3支 2/3；QA 上線 2/10；宇丞第4支 2/13。</li>
+    </ul>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="依狀態篩選"></div>
+  <div id="stages"></div>
+
+  <footer>資料依 2026-12-22 08:41 即時核對的 Google Tasks「我的工作」清單（含已完成）與行事曆同步，最後更新：2026-12-22 08:41（頁面共 57 項，已完成 17 項，待辦 40 項）。新增 12/23 待辦：不要拌宣傳 Reels_01_02 出國前剪輯完成並設定 IG 自動發布（_01 12/26 發布、_02 12/30 發布，12/24 出國前剪好並設定；_03 1/2 回國後處理）。封面最新時程：12/20 薇薇選好 30 張給板板（完成）、12/22 薇薇從 30 張挑 15 張優先調色、12/25 板板開始調色 15 張、12/27 晚上板板交調色版 15 張、12/27 薇薇從 15 張選好 10 張修圖、12/28 板板開始修圖 10 張、1/2 交修圖版 10 張與 IG 投票（1/2–1/6）、1/6 其餘 15 張調色版與投票截止選定、1/7 轉格式、1/8 遞交母帶／封面給發行商。<br>另含行事曆節點：12/22 V3 提案討論線上會議、2027-01-08 短影片拍攝。其他內容 Reels：1/9 CRAB PLAY、1/20 吉他彈唱、1/27 國防舞會、2/10 QA 上線。</footer>
+</main>
+
+<script>
+var STAGES = [
+  { name:"階段一 · 音樂製作與前期籌備", range:"11/14 – 12/13", color:"#3D6FA8", items:[
+    ["11/14","六","不要拌修改","薇薇","done"],
+    ["11/18","三","交付〈不要拌〉音檔","薇薇","done"],
+    ["12/1","二","〈不要拌〉第一次編曲修改討論 (V0)","張凱 / 薇薇","done"],
+    ["12/2","三","〈不要拌〉第二次編曲修改討論 (V0)","張凱 / 薇薇","done"],
+    ["12/10","四","不要拌Reels - 整理並列出腳本 V1 回覆建議","薇薇 / Leo","done"],
+    ["12/11","五","歌詞確認/和音聲響","薇薇","done"],
+    ["12/11","五","不要拌Reels - 與宇丞視訊會議（討論腳本 V1）","宇丞 / 薇薇 / Leo","done"],
+    ["12/13","日","確認〈不要拌〉最終編曲（V0）","張凱 / 薇薇","done"]
+  ]},
+  { name:"階段二 · 錄音配唱與腳本確認", range:"12/16 – 12/23", color:"#5B8CC0", items:[
+    ["12/16","三","〈不要拌〉提供最終版歌詞給宇丞","薇薇 / Leo","done"],
+    ["12/16","三","不要拌Reels - 審閱腳本 V2（含具體地點）","宇丞 / 薇薇 / Leo","done"],
+    ["12/18","五","〈不要拌〉提供音檔給宇丞","薇薇 / Leo","done"],
+    ["12/18","五","〈不要拌〉提供更新時程給張凱","薇薇","done"],
+    ["12/18","五","〈不要拌〉確認錄音挑選版本（12/20 完成）","張凱 / 薇薇","done",0,1],
+    ["12/20","日","不要拌宣傳Reels - 確認自拍腳本（Reels_01、Reels_02與Reels_03）","Leo / 薇薇","done"],
+    ["12/20","日","〈不要拌〉封面照 - 薇薇選好 30 張並交給板板","薇薇","done"],
+    ["12/21","一","不要拌宣傳Reels_01 - 拍攝","Leo / 薇薇自拍","done"],
+    ["12/21","一","〈不要拌〉宇丞提供 V3 提案","宇丞","done"],
+    ["12/22","二","〈不要拌〉封面 - 薇薇從 30 張挑 15 張優先調色","薇薇","todo",1],
+    ["12/22","二","不要拌Reels - 舞步確認","薇薇","todo",1],
+    ["12/22","二","不要拌宣傳Reels_02 - 拍攝","Leo / 薇薇自拍","todo",1],
+    ["12/22","二","〈不要拌〉張凱提供修改後 Vocal Track","張凱","todo",1],
+    ["12/22","二","〈不要拌〉宇丞提供演員名單和報價","宇丞","todo",1],
+    ["12/22","二","不要拌Reels - 腳本 V3 Final 最終確認","宇丞 / 薇薇 / Leo","todo",1],
+    ["12/23","三","〈不要拌〉薇薇最終確認 Vocal Track","薇薇","todo"],
+    ["12/23","三","不要拌宣傳Reels_01_02 - 出國前剪輯完成並設定IG自動發布","Leo / 薇薇","todo",0,0,"_01 12/26 發布、_02 12/30 發布，12/24 出國前剪好並設定 IG 自動發布；_03 1/2 回國後處理"]
+  ]},
+  { name:"階段三 · 混音與封面視覺收尾", range:"12/25 – 1/7", color:"#2F5A8A", items:[
+    ["12/25","五","〈不要拌〉張凱開始混音（12/25–12/31）","張凱","todo"],
+    ["12/25","五","〈不要拌〉封面 - 板板開始調色 15 張","板板","todo"],
+    ["12/26","六","發布 不要拌宣傳Reels_01","薇薇","todo"],
+    ["12/27","日","〈不要拌〉封面 - 板板交調色版 15 張（晚上）","板板","todo"],
+    ["12/27","日","〈不要拌〉封面 - 薇薇從 15 張選好 10 張修圖","薇薇","todo"],
+    ["12/28","一","〈不要拌〉封面 - 板板開始修圖 10 張","板板","todo"],
+    ["12/30","三","發布 不要拌宣傳Reels_02","薇薇","todo"],
+    ["12/31","四","〈不要拌〉張凱交付混音 V1","張凱","todo"],
+    ["1/2","六","〈不要拌〉試聽混音 V1 回覆微調","薇薇","todo"],
+    ["1/2","六","發布 不要拌宣傳Reels_03","薇薇","todo"],
+    ["1/2","六","〈不要拌〉封面 - 板板交修圖版 10 張","板板","todo"],
+    ["1/2","六","〈不要拌〉封面 IG 投票（1/2–1/6）","薇薇","todo"],
+    ["1/3","日","不要拌Reels - 回國後拍前細節確認","薇薇 / Leo","todo"],
+    ["1/5","二","〈不要拌〉整首MV - 確認腳本","薇薇 / Leo","todo"],
+    ["1/5","二","〈不要拌〉試聽混音 V2 收斂細節","薇薇","todo"],
+    ["1/6","三","發布 不要拌宣傳Reels_04","薇薇","todo"],
+    ["1/6","三","〈不要拌〉封面 - 板板給其餘 15 張調色版","板板","todo"],
+    ["1/6","三","〈不要拌〉封面投票截止選定","薇薇","todo",0,1],
+    ["1/7","四","〈不要拌〉封面轉格式","薇薇 / Leo","todo"],
+    ["1/7","四","確認〈不要拌〉最終母帶","薇薇","todo",0,1]
+  ]},
+  { name:"階段四 · 上架與宣傳", range:"1/8 – 2/13", color:"#3D6FA8", items:[
+    ["1/8","五","遞交〈不要拌〉母帶／封面給發行商（派歌）","薇薇 / Leo","todo",0,1],
+    ["1/9","六","〈不要拌〉整首MV - 拍攝 Day 1","Leo 拍攝","todo"],
+    ["1/10","日","〈不要拌〉整首MV - 拍攝 Day 2","Leo 拍攝","todo"],
+    ["1/13","三","發布 不要拌宣傳Reels - 介紹護碗大作戰小遊戲","薇薇","todo"],
+    ["1/15","五","不要拌Reels - 第 1 支影片 Final 交付確認","宇丞","todo"],
+    ["1/16","六","發布 不要拌Reels - 宇丞第1支","宇丞","todo"],
+    ["1/16","六","不要拌Reels - 第 2～4 支影片全數 Final 交付","宇丞","todo"],
+    ["1/20","三","〈不要拌〉整首MV - 剪輯完成確認","Leo","todo"],
+    ["1/22","五","發布 〈不要拌〉單曲＋MV 正式上架","發行商 / Leo","todo",0,1],
+    ["1/30","六","發布 不要拌Reels - 宇丞第2支","宇丞","todo"],
+    ["2/3","三","發布 不要拌Reels - 宇丞第3支","宇丞","todo"],
+    ["2/13","六","發布 不要拌Reels - 宇丞第4支","宇丞","todo"]
+  ]}
+];
+var LABEL = {done:"完成", doing:"進行中", todo:"待辦", late:"逾期"};
+var total=0, done=0, counts={done:0,doing:0,todo:0,late:0};
+STAGES.forEach(function(s){ s.items.forEach(function(it){ total++; counts[it[4]]++; if(it[4]==="done") done++; }); });
+
+document.getElementById("pct").textContent = Math.round(done/total*100) + "%";
+document.getElementById("count").textContent = "已完成 " + done + " / " + total + " 項 · 進行中 " + counts.doing + " 項 · 待辦 " + counts.todo + " 項 · 逾期 " + counts.late + " 項";
+
+var bar = document.getElementById("bar"), legend = document.getElementById("legend");
+STAGES.forEach(function(s){
+  var d = s.items.filter(function(it){return it[4]==="done";}).length;
+  var seg = document.createElement("div");
+  seg.className = "seg";
+  seg.style.width = (s.items.length/total*100) + "%";
+  seg.style.background = "linear-gradient(90deg," + s.color + " " + (d/s.items.length*100) + "%, #f0dfba " + (d/s.items.length*100) + "%)";
+  bar.appendChild(seg);
+  var lg = document.createElement("span");
+  lg.innerHTML = '<span class="dot" style="background:' + s.color + '"></span>' + s.name.split("·")[1].trim() + " " + d + "/" + s.items.length;
+  legend.appendChild(lg);
+});
+
+var FILTERS = [["all","全部 " + total],["late","逾期 " + counts.late],["doing","進行中 " + counts.doing],["todo","待辦 " + counts.todo],["done","已完成 " + counts.done]];
+var current = "all";
+var filtersEl = document.getElementById("filters");
+FILTERS.forEach(function(f){
+  var b = document.createElement("button");
+  b.textContent = f[1];
+  b.setAttribute("aria-pressed", f[0]==="all" ? "true" : "false");
+  b.addEventListener("click", function(){
+    current = f[0];
+    Array.prototype.forEach.call(filtersEl.children, function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    render();
+  });
+  filtersEl.appendChild(b);
+});
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function render(){
+  var wrap = document.getElementById("stages");
+  wrap.innerHTML = "";
+  STAGES.forEach(function(s){
+    var items = s.items.filter(function(it){ return current==="all" || it[4]===current; });
+    var d = s.items.filter(function(it){return it[4]==="done";}).length;
+    var sec = document.createElement("section");
+    sec.className = "stage";
+    var html = '<div class="stage-head"><span class="stage-tag" style="background:' + s.color + '">' + esc(s.name) + '</span>' +
+      '<span class="stage-range">' + esc(s.range) + '</span>' +
+      '<span class="stage-prog">' + d + " / " + s.items.length + " 完成</span></div><div class=\"rows\">";
+    if (!items.length) html += '<div class="empty">這個階段目前沒有「' + LABEL[current] + '」的項目</div>';
+    items.forEach(function(it){
+      html += '<div class="row' + (it[4]==="done" ? " done" : "") + (it[4]==="late" ? " is-late" : "") + (it[5] ? " is-today" : "") + '">' +
+        '<div class="date">' + esc(it[0]) + (it[1] ? "<small>" + esc(it[1]) + "</small>" : "") + "</div>" +
+        '<div class="body"><div class="title">' + esc(it[2]) + '</div>' +
+        '<div class="meta"><span>負責：' + esc(it[3]) + "</span>" +
+        (it[5] ? '<span class="today-tag">今天</span>' : "") +
+        (it[6] ? '<span class="imp">重要</span>' : "") +
+        (it[7] ? '<span>' + esc(it[7]) + "</span>" : "") +
+        "</div></div>" +
+        '<span class="status s-' + it[4] + '">' + LABEL[it[4]] + "</span></div>";
+    });
+    html += "</div>";
+    sec.innerHTML = html;
+    wrap.appendChild(sec);
+  });
+}
+render();
+</script>
+</body>
+</html>
