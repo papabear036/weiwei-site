@@ -16,4 +16,4 @@ for f in ['index.html','diary/index.html','tracker/index.html','game/index.html'
         q.write_text(t.replace('<head>','<head><meta name="robots" content="noindex,nofollow">',1))
 PY
 git add -A && git commit -m "update $(date +%F\ %H:%M)" || true
-GIT_SSH_COMMAND="ssh -i ~/workspace/weiwei-site/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" git push origin main
+GIT_SSH_COMMAND="ssh -i ~/workspace/weiwei-site/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ProxyCommand='python3 ~/workspace/weiwei-site/.ssh/proxy.py %h %p'" git push origin main
