@@ -44,6 +44,49 @@
   .today li{padding:9px 0;border-top:1px dashed #ecc98c;font-size:15.5px;line-height:1.5;}
   .today li:first-child{border-top:0;}
   .today b{color:#3D6FA8;}
+  .panel-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .panel-head h2{font-size:19px;}
+  .panel-sub{color:var(--muted);font-size:13.5px;font-weight:600;}
+  .tag{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;margin-top:2px;white-space:nowrap;line-height:1.4;}
+  .tag-pending{background:#fbe0de;color:#b02a26;}
+  .tag-confirmed{background:#dff3e7;color:#14714a;}
+  .tag-todo{background:#efe7d6;color:#7d6c52;}
+  .tag-publish{background:#dce9f5;color:#2F5A8A;}
+  .tag-next{background:#FFD400;color:#191919;}
+  .tag-release{background:#191919;color:#FFD400;}
+  /* 接下來：依日期分組的時間軸 */
+  .timeline{margin-top:6px;}
+  .day-group{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:14px 0;border-top:1px dashed #ecc98c;}
+  .day-group:first-child{border-top:0;padding-top:10px;}
+  .date-badge{background:#3D6FA8;color:#fff;border-radius:12px;padding:7px 4px;text-align:center;font-weight:900;font-size:15px;line-height:1.3;height:fit-content;}
+  .date-badge small{display:block;font-size:11.5px;font-weight:700;opacity:.92;}
+  .date-badge.is-today,.date-badge.is-final{background:#FFD400;color:#191919;border:1.5px solid #191919;}
+  .day-items{list-style:none;margin:0;padding:0;min-width:0;}
+  .day-items li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;font-size:15.5px;line-height:1.55;font-weight:600;}
+  .day-items li:first-child{padding-top:3px;}
+  .day-items li+li{border-top:1px solid #f3e4c2;}
+  .day-items li.final-row{background:#FFD400;border:1.5px solid #191919;border-radius:12px;padding:11px 12px;font-weight:900;font-size:16px;}
+  /* 封面時程：直線連接的步驟流程 */
+  .steps{list-style:none;margin:12px 0 2px;padding:0;position:relative;}
+  .steps::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;border-radius:2px;background:linear-gradient(180deg,#3D6FA8 0%,#3D6FA8 34%,#ecd9b4 34%,#ecd9b4 100%);}
+  .step{display:flex;gap:14px;position:relative;padding:9px 0;}
+  .step-icon{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14.5px;background:var(--card);border:2px solid #d9c49a;color:#9a8a72;z-index:1;}
+  .step.is-done .step-icon{background:#1e9e6a;border-color:#1e9e6a;color:#fff;}
+  .step.is-confirmed .step-icon{background:#3D6FA8;border-color:#3D6FA8;color:#fff;}
+  .step.is-next .step-icon{background:#FFD400;border-color:#191919;color:#191919;box-shadow:0 0 0 4px #fff0cf;}
+  .step-body{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:4px;}
+  .step.is-next .step-body{background:#fff0cf;border:1px solid #f2cf92;border-radius:12px;padding:10px 12px;margin-top:-3px;}
+  .step-text{font-size:15.5px;line-height:1.55;font-weight:600;}
+  .step.is-done .step-text{color:#7d6c52;}
+  .step-date{font-weight:900;color:#3D6FA8;margin-right:8px;white-space:nowrap;}
+  /* Reels 發布排程：日期徽章＋名稱兩欄 */
+  .reels{list-style:none;margin:8px 0 0;padding:0;}
+  .reels li{display:flex;align-items:center;gap:14px;padding:11px 2px;border-top:1px solid #f3e4c2;font-size:15.5px;line-height:1.5;font-weight:600;}
+  .reels li:first-child{border-top:0;}
+  .reel-date{flex:0 0 58px;text-align:center;background:#fff3d6;border:1px solid var(--line);color:#2F5A8A;font-weight:900;border-radius:999px;padding:4px 0;font-size:14.5px;}
+  .reel-name{flex:1;min-width:0;}
+  .reels li.release{background:#FFD400;border:1.5px solid #191919;border-radius:14px;padding:12px;margin:8px 0;font-weight:900;font-size:16px;}
+  .reels li.release .reel-date{background:#191919;border-color:#191919;color:#FFD400;}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px;}
   .filters button{
     min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;
@@ -82,6 +125,9 @@
     .date{flex-basis:50px;font-size:14px;}
     .row{padding:13px 13px;gap:10px;}
     .status{padding:4px 9px;font-size:12.5px;}
+    .panel{padding:16px 14px;}
+    .day-group{grid-template-columns:54px 1fr;gap:11px;}
+    .date-badge{font-size:14px;}
   }
 </style>
 </head>
@@ -109,16 +155,218 @@
       <li><b>今天已打勾確認：</b>張凱開始混音（12/24–12/31）。</li>
       <li><b>昨天 12/23 已完成：</b>薇薇最終確認 Vocal Track；不要拌Reels 腳本 V3 Final 最終確認；16:00–17:00 宇丞 V3 提案討論已結束。</li>
       <li><b>12/22 已完成：</b>宇丞提供演員名單和報價；薇薇從封面 30 張挑 15 張優先調色；晚上 20:00 和張凱討論 Vocal Track 修改；不要拌宣傳 Reels_02 拍攝。</li>
-      <li><b>接下來：</b>12/24 舞步確認（今天未完成）、張凱開始混音（已打勾確認）；12/25 板板開始調色 15 張（已打勾確認）；12/26 宣傳 Reels_01 發布；12/27 晚上板板交調色版 15 張、薇薇選 10 張修圖；12/28 板板開始修圖 10 張；12/30 宣傳 Reels_02 發布；12/31 張凱交付混音 V1；1/2 板板交修圖版 10 張、封面投票貼文、試聽混音 V1 回覆微調、宣傳 Reels_03 發布；1/4 回國後拍前細節確認；1/5 整首 MV 腳本確認、試聽混音 V2；1/6 板板給其餘 15 張調色版、封面投票截止選定、宣傳 Reels_04 發布；1/7 封面轉格式、確認最終母帶；1/8 遞交母帶／封面給數位發行商、短影片拍攝；1/9 整首 MV 拍攝 Day 1、CRAB PLAY Reels 發布；1/10 整首 MV 拍攝 Day 2；1/13 護碗大作戰遊戲介紹 Reels 發布；1/15 第 1 支影片 Final 交付確認；1/16 第 2～4 支影片全數 Final 交付、宇丞第 1 支發布；1/20 整首 MV 剪輯完成確認、吉他彈唱 Reels 發布；1/22 〈不要拌〉單曲＋MV 正式上架。</li>
-      <li><b>封面時程：</b>12/20 薇薇選好 30 張給板板（完成）→ 12/21 攝影師開始調色 30 張（完成）→ 12/22 薇薇挑 15 張優先調色（完成）→ 12/25 板板開始調色 15 張（已打勾確認）→ 12/27 晚上板板交調色版 15 張、薇薇選好 10 張修圖 → 12/28 板板開始修圖 10 張 → 1/2 板板交修圖版 10 張、封面 IG 投票（1/2–1/6）→ 1/6 板板給其餘 15 張調色版、投票截止選定 → 1/7 封面轉格式 → 1/8 遞交母帶／封面。</li>
-      <li><b>Reels 發布排程：</b>宣傳 _01–_04 為 12/26、12/30、1/2、1/6；1/9 CRAB PLAY；1/13 遊戲介紹；宇丞第 1 支 1/16；1/20 吉他彈唱；1/22 單曲＋MV 上架；1/27 國防舞會；宇丞第 2 支 1/30；宇丞第 3 支 2/3；QA 上線 2/10；宇丞第 4 支 2/13。</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>接下來</h2><span class="panel-sub">12/24 – 1/22 上架 · 依日期排列</span></div>
+    <div class="timeline">
+      <div class="day-group">
+        <div class="date-badge is-today">12/24<small>週四 · 今天</small></div>
+        <ul class="day-items">
+          <li><span>舞步確認</span><span class="tag tag-pending">今天未完成</span></li>
+          <li><span>張凱開始混音</span><span class="tag tag-confirmed">已確認</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">12/25<small>週五</small></div>
+        <ul class="day-items">
+          <li><span>板板開始調色 15 張</span><span class="tag tag-confirmed">已確認</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">12/26<small>週六</small></div>
+        <ul class="day-items">
+          <li><span>宣傳 Reels_01</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">12/27<small>週日</small></div>
+        <ul class="day-items">
+          <li><span>晚上板板交調色版 15 張</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>薇薇選 10 張修圖</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">12/28<small>週一</small></div>
+        <ul class="day-items">
+          <li><span>板板開始修圖 10 張</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">12/30<small>週三</small></div>
+        <ul class="day-items">
+          <li><span>宣傳 Reels_02</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">12/31<small>週四</small></div>
+        <ul class="day-items">
+          <li><span>張凱交付混音 V1</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/2<small>週六</small></div>
+        <ul class="day-items">
+          <li><span>板板交修圖版 10 張</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>封面投票貼文</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>試聽混音 V1 回覆微調</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>宣傳 Reels_03</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/4<small>週一</small></div>
+        <ul class="day-items">
+          <li><span>回國後拍前細節確認</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/5<small>週二</small></div>
+        <ul class="day-items">
+          <li><span>整首 MV 腳本確認</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>試聽混音 V2</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/6<small>週三</small></div>
+        <ul class="day-items">
+          <li><span>板板給其餘 15 張調色版</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>封面投票截止選定</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>宣傳 Reels_04</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/7<small>週四</small></div>
+        <ul class="day-items">
+          <li><span>封面轉格式</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>確認最終母帶</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/8<small>週五</small></div>
+        <ul class="day-items">
+          <li><span>遞交母帶／封面給數位發行商</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>短影片拍攝</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/9<small>週六</small></div>
+        <ul class="day-items">
+          <li><span>整首 MV 拍攝 Day 1</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>CRAB PLAY Reels</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/10<small>週日</small></div>
+        <ul class="day-items">
+          <li><span>整首 MV 拍攝 Day 2</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/13<small>週三</small></div>
+        <ul class="day-items">
+          <li><span>護碗大作戰遊戲介紹 Reels</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/15<small>週五</small></div>
+        <ul class="day-items">
+          <li><span>第 1 支影片 Final 交付確認</span><span class="tag tag-todo">待辦</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/16<small>週六</small></div>
+        <ul class="day-items">
+          <li><span>第 2～4 支影片全數 Final 交付</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>宇丞第 1 支</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge">1/20<small>週三</small></div>
+        <ul class="day-items">
+          <li><span>整首 MV 剪輯完成確認</span><span class="tag tag-todo">待辦</span></li>
+          <li><span>吉他彈唱 Reels</span><span class="tag tag-publish">發布</span></li>
+        </ul>
+      </div>
+      <div class="day-group">
+        <div class="date-badge is-final">1/22<small>週五</small></div>
+        <ul class="day-items">
+          <li class="final-row"><span>〈不要拌〉單曲＋MV 正式上架</span><span class="tag tag-release">上架 · 最終目標</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>封面時程</h2><span class="panel-sub">共 10 步 · 已完成 3 步 · 已確認 1 步</span></div>
+    <ol class="steps">
+      <li class="step is-done">
+        <span class="step-icon" aria-hidden="true">✓</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">12/20</span>薇薇選好 30 張給板板</span><span class="tag tag-confirmed">完成</span></div>
+      </li>
+      <li class="step is-done">
+        <span class="step-icon" aria-hidden="true">✓</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">12/21</span>攝影師開始調色 30 張</span><span class="tag tag-confirmed">完成</span></div>
+      </li>
+      <li class="step is-done">
+        <span class="step-icon" aria-hidden="true">✓</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">12/22</span>薇薇挑 15 張優先調色</span><span class="tag tag-confirmed">完成</span></div>
+      </li>
+      <li class="step is-confirmed">
+        <span class="step-icon" aria-hidden="true">✓</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">12/25</span>板板開始調色 15 張</span><span class="tag tag-publish">已確認</span></div>
+      </li>
+      <li class="step is-next">
+        <span class="step-icon" aria-hidden="true">5</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">12/27</span>晚上板板交調色版 15 張、薇薇選好 10 張修圖</span><span class="tag tag-next">下一步</span></div>
+      </li>
+      <li class="step">
+        <span class="step-icon" aria-hidden="true">6</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">12/28</span>板板開始修圖 10 張</span><span class="tag tag-todo">待辦</span></div>
+      </li>
+      <li class="step">
+        <span class="step-icon" aria-hidden="true">7</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">1/2</span>板板交修圖版 10 張、封面 IG 投票 1/2–1/6</span><span class="tag tag-todo">待辦</span></div>
+      </li>
+      <li class="step">
+        <span class="step-icon" aria-hidden="true">8</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">1/6</span>板板給其餘 15 張調色版、投票截止選定</span><span class="tag tag-todo">待辦</span></div>
+      </li>
+      <li class="step">
+        <span class="step-icon" aria-hidden="true">9</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">1/7</span>封面轉格式</span><span class="tag tag-todo">待辦</span></div>
+      </li>
+      <li class="step">
+        <span class="step-icon" aria-hidden="true">10</span>
+        <div class="step-body"><span class="step-text"><span class="step-date">1/8</span>遞交母帶／封面</span><span class="tag tag-todo">待辦</span></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Reels 發布排程</h2><span class="panel-sub">12/26 – 2/13 · 共 14 支</span></div>
+    <ul class="reels">
+      <li><span class="reel-date">12/26</span><span class="reel-name">宣傳 Reels_01</span></li>
+      <li><span class="reel-date">12/30</span><span class="reel-name">宣傳 Reels_02</span></li>
+      <li><span class="reel-date">1/2</span><span class="reel-name">宣傳 Reels_03</span></li>
+      <li><span class="reel-date">1/6</span><span class="reel-name">宣傳 Reels_04</span></li>
+      <li><span class="reel-date">1/9</span><span class="reel-name">CRAB PLAY</span></li>
+      <li><span class="reel-date">1/13</span><span class="reel-name">護碗大作戰遊戲介紹</span></li>
+      <li><span class="reel-date">1/16</span><span class="reel-name">宇丞第 1 支</span></li>
+      <li><span class="reel-date">1/20</span><span class="reel-name">吉他彈唱</span></li>
+      <li class="release"><span class="reel-date">1/22</span><span class="reel-name">〈不要拌〉單曲＋MV 上架</span><span class="tag tag-release">最終目標</span></li>
+      <li><span class="reel-date">1/27</span><span class="reel-name">國防舞會</span></li>
+      <li><span class="reel-date">1/30</span><span class="reel-name">宇丞第 2 支</span></li>
+      <li><span class="reel-date">2/3</span><span class="reel-name">宇丞第 3 支</span></li>
+      <li><span class="reel-date">2/10</span><span class="reel-name">QA 上線</span></li>
+      <li><span class="reel-date">2/13</span><span class="reel-name">宇丞第 4 支</span></li>
     </ul>
   </div>
 
   <div class="filters" id="filters" role="group" aria-label="依狀態篩選"></div>
   <div id="stages"></div>
 
-  <footer>資料依 2026-12-24 07:58 即時核對的 Google Tasks「我的工作」清單（含已完成）與行事曆同步，最後更新：2026-12-24 08:00（至 1/22 上架共 56 項，已完成 27 項，待辦 29 項；頁面含上架後 3 項共 59 項，已完成 27 項，待辦 32 項，其中逾期 1 項）。今天 12/24（四）：舞步確認改到今天、仍未完成；張凱開始混音（12/24–12/31）待辦已打勾確認。逾期一項：不要拌宣傳Reels_01_02 出國前剪輯完成並設定 IG 自動發布（原排 12/23，仍未完成；_01 12/26 發布、_02 12/30 發布；_03 1/2 回國後處理）。昨天 12/23 已完成：薇薇最終確認 Vocal Track、不要拌Reels 腳本 V3 Final 最終確認；16:00–17:00 宇丞 V3 提案討論已結束。12/22 已完成：宇丞提供演員名單和報價、薇薇從封面 30 張挑 15 張優先調色、晚上 20:00 和張凱討論 Vocal Track 修改、不要拌宣傳 Reels_02 拍攝。混音 12/24 開始（12/24–12/31，已打勾確認），12/31 交付混音 V1。封面時程：12/20 選好 30 張給板板（完成）、12/21 攝影師開始調色 30 張（完成）、12/22 挑 15 張優先調色（完成）、12/25 板板開始調色 15 張（已打勾確認）、12/27 晚上交調色版 15 張且薇薇選好 10 張修圖、12/28 開始修圖、2027-01-02 交修圖版 10 張與封面 IG 投票（1/2–1/6）、01-06 其餘 15 張調色版與投票截止選定、01-07 封面轉格式、01-08 遞交母帶／封面。另含行事曆節點：2027-01-08 短影片拍攝。其他內容 Reels：1/9 CRAB PLAY、1/20 吉他彈唱、1/27 國防舞會、2/10 QA 上線。</footer>
+  <footer>資料來源：Google Tasks「我的工作」與行事曆（2026-12-24 07:58 核對）· 最後更新：2026-12-24 08:00</footer>
 </main>
 
 <script>
