@@ -333,7 +333,6 @@ var DAYS = [
   ]},
  {date:"12/27", dow:"週日", title:"奧黛拍照、按摩與西湖夕陽", intro:"火爐監獄改到 12/31 上午 10:00，今天跳過：先去租奧黛，14:30 穿去教堂拍照，15:45 去 Mercure 櫃檯問行李寄放，再去 16:30 Yohe Spa，傍晚西湖邊順路逛 MAY，奧黛租期三天（12/27–12/29），12/29 下午歸還。",
   stops:[
-   {t:"10:00", k:"咖啡", img:"hidden-alley", alt:"Xofa Cafe", h:"Xofa Cafe Cafe, 9B Bao Khanh, Hanoi"},
    {t:"13:00", k:"美食", img:"banh-mi-25", alt:"Banh Mi 25 法國麵包", h:"Banh Mi 25 法國麵包（河粉打烊改吃）", p:"河粉打烊改吃法國麵包，現場排隊。火爐監獄改 12/31 上午，今天先租奧黛。", rate:"★ 4.5 · 154 則", status:"現場排隊／無需訂位", tone:"walkin", d:"地址 9 Nguyễn Trung Trực，營業 05:30–14:00。火爐監獄改到 12/31 上午 10:00，今天吃完休息後直接去租奧黛，14:30 教堂拍照。", q:"Pho Luan, 9 Nguyen Trung Truc, Hanoi"},
    {t:"13:20", k:"租借", img:"ao-dai-nhan", alt:"Áo Dài Nhân 店內，兩側掛滿各色奧黛", h:"13:20 出發租奧黛 Áo Dài Nhân", p:"從老城區搭 Grab 出發，約 20 分鐘到 Đống Đa，選衣換裝後穿去教堂拍照，可帶去下龍灣船上拍，租期三天（12/27–12/29），12/29 下午歸還。", rate:"★ 5.0 · 2,593 則", status:"現場租借", tone:"walkin", d:"店在 Đống Đa，搭 Grab 約 20 分鐘，約 13:40 到店。預留選衣、換裝時間，之後搭車回老城區，14:30 抵達聖若瑟主教座堂；租期三天 12/27–12/29，可帶去下龍灣船上拍照，12/29 下午回河內後歸還（非隔天）。現場確認押金與歸還時間。", q:"Cho Thue Ao Dai - Ao Dai Nhan, Dong Da, Hanoi"},
    {t:"16:30", k:"景點", img:"cathedral", alt:"河內聖若瑟主教座堂", h:"聖若瑟主教座堂", p:"穿奧黛在老城區的哥德式教堂拍照，停留約 1 小時。", status:"免費參觀", tone:"free", d:"聖若瑟主教座堂，哥德式建築，周邊咖啡店多。穿奧黛拍照，約 15:30 離開，搭 Grab 約 10 分鐘去 Mercure，15:45 到櫃檯問行李寄放。", q:"St Joseph's Cathedral, Hanoi"},
@@ -373,8 +372,9 @@ var DAYS = [
   ]},
  {date:"12/31", dow:"週四", title:"跨年夜", intro:"上午 10:00 先逛火爐監獄，11:30 午餐，下午逛 Chăn Con Công 與 HANI、吃 Bánh mì Mama，Pizza 晚餐後按摩，再去還劍湖倒數迎新年。",
   stops:[
-   {t:"10:00", k:"景點", img:"hoa-lo", alt:"火爐監獄博物館", h:"火爐監獄", p:"12/27 改到今天上午，逛約 60 分鐘再去午餐。", status:"需門票", tone:"ticket", d:"法國殖民時期監獄博物館。10:00 抵達逛約 60 分鐘，11:15 搭 Grab 去 Pho chuyen bo 河粉午餐，距離近不繞路。", q:"Hoa Lo Prison, Hanoi"},
-   {t:"11:30", k:"美食", img:"old-viet", alt:"Old Viet's Restaurant 店內，木桌椅與彩色燈籠", h:"Pho chuyen bo 河粉午餐", p:"老城區 Hàng Bè 的傳統越南菜，午餐先吃好，下午再逛。", rate:"★ 4.7 · 約 4,323 則", status:"訂位確認中", tone:"pending", d:"午餐 2 位，訂位確認中。老城區 Hàng Bè，吃完 13:30 逛 Chăn Con Công、14:10 HANI、15:00 Bánh mì Mama。", q:"Old Viet's Restaurant, Hang Be, Hanoi"},
+   {t:"10:00", k:"咖啡", img:"hidden-alley", alt:"Xofa Cafe", h:"Xofa Cafe 咖啡", p:"薇薇推薦，分食休息。", status:"現場排隊", tone:"walkin", d:"14 Tống Duy Tân，24小時。", q:"Xofa Cafe, Hanoi"},
+   {t:"11:00", k:"景點", img:"hoa-lo", alt:"火爐監獄博物館", h:"火爐監獄", p:"12/27 改到今天上午，逛約 60 分鐘再去午餐。", status:"需門票", tone:"ticket", d:"法國殖民時期監獄博物館。10:00 抵達逛約 60 分鐘，11:15 搭 Grab 去 Pho chuyen bo 河粉午餐，距離近不繞路。", q:"Hoa Lo Prison, Hanoi"},
+   {t:"12:30", k:"美食", img:"old-viet", alt:"Old Viet's Restaurant 店內，木桌椅與彩色燈籠", h:"Pho chuyen bo 河粉午餐", p:"老城區 Hàng Bè 的傳統越南菜，午餐先吃好，下午再逛。", rate:"★ 4.7 · 約 4,323 則", status:"訂位確認中", tone:"pending", d:"午餐 2 位，訂位確認中。老城區 Hàng Bè，吃完 13:30 逛 Chăn Con Công、14:10 HANI、15:00 Bánh mì Mama。", q:"Old Viet's Restaurant, Hang Be, Hanoi"},
    {t:"13:30", k:"逛街", img:"shopping", alt:"河內老城區逛街街道", h:"Chăn Con Công", p:"12/25 延後到今天下午：日韓古著，薇薇慢慢挑。", rate:"★ 4.5 · 約 249 則", status:"免費參觀", tone:"free", d:"37 Đào Duy Từ，老城區，營業 09:00–22:00。日韓古著與改造款。逛完 14:10 去 HANI。", q:"Chan Con Cong, 37 Dao Duy Tu, Hanoi"},
    {t:"14:10", k:"逛街", img:"36-streets", alt:"河內三十六古街店家街道", h:"HANI - hani_clothes", p:"12/25 延後到今天下午：韓系女裝小店，接著上一家順路逛。", rate:"★ 5.0 · 約 34 則", status:"免費參觀", tone:"free", d:"44 Hàng Vải，老城區。韓系女裝與配件。逛完 15:00 去 Bánh mì Mama 分食，17:30 Pizza 4P's Hoang Thanh 晚餐。", q:"HANI hani_clothes, 44 Hang Vai, Hanoi"},
    {t:"15:00", k:"美食", img:"banh-mi-25", alt:"越南法國麵包", h:"Bánh mì Mama 下午茶", p:"老城區人氣法國麵包，兩人分一份，17:30 Pizza 前墊一下。", rate:"★ 4.5 · 約 2,918 則", status:"現場排隊／無需訂位", tone:"walkin", d:"54 Lý Quốc Sư，老城區。兩人分一份，吃不下可跳過；之後散步去 Pizza 4P's 17:30 晚餐。冰淇淋改 1/1 午餐後。", q:"Banh mi Mama, 54 Ly Quoc Su, Hanoi"},
