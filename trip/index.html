@@ -206,7 +206,7 @@
   <h1>聖誕<span class="hl">跨年</span>小蜜月</h1>
   <p class="subtitle">河內 · 寧平 · 下龍灣</p>
   <p class="intro">2026/12/24 – 2027/1/1，九天八夜。點上面的日期，看那一天去哪裡、吃什麼；點任一行程卡片，看備註細節和 Google Maps。出發前先看下方「出發前確認」。</p>
-  <p class="updated">最後更新 2026-12-31 19:32（台北）</p>
+  <p class="updated">最後更新 2026-12-31 19:37（台北）</p>
 
   <figure class="hero" style="margin-left:0;margin-right:0">
     <img src="assets/hero-halong.jpg" alt="下龍灣夕陽，石灰岩島嶼與遊船">
@@ -382,7 +382,7 @@ var DAYS = [
    {t:"17:30", k:"美食", img:"pizza4ps-hoangthanh", alt:"Pizza 4P's 的窯烤披薩爐", h:"Pizza 4P's Hoang Thanh 晚餐", p:"跨年晚餐，訂位不變；19:15 前結帳離開，先回 Mercure 放東西。", rate:"★ 4.9 · 約 12,000 則", status:"已訂位 2 位", tone:"booked", d:"114 Mai Hắc Đế，已訂位 2 位。19:15 前結帳離開，搭 Grab 回 Mercure Hanoi La Gare 放東西、拿薄外套和傘，休息一下再去按摩。", q:"Pizza 4P's Hoang Thanh, 114 Mai Hac De, Hanoi"},
    {t:"19:40", k:"住宿", img:"hotel-rest", alt:"Mercure Hanoi La Gare 飯店", h:"回 Mercure 放東西、拿外套和傘", p:"約 19:40 到，放下東西、拿薄外套和傘，休息到 20:05 再出發去按摩。", status:"休息", tone:"free", d:"94 Lý Thường Kiệt。今晚可能毛毛雨、約 17°C、湖邊風大，薄外套和傘一起帶出門；20:05 搭 Grab 去 Orient Spa。", q:"Mercure Hanoi La Gare, 94 Ly Thuong Kiet, Hanoi"},
    {t:"20:30", k:"Spa", img:"orient-spa", alt:"Orient Spa 按摩床與毛巾花", h:"Orient Spa 按摩", p:"20:05 從 Mercure 搭 Grab 出發，薇薇已訂，約 21:30 結束。", rate:"★ 4.9 · 約 4,355 則", status:"已訂位 2 位", tone:"booked", d:"113 Hàng Bông，薇薇已訂 2 位。20:05 從 Mercure 搭 Grab 出發，提早一點到；約 21:30 結束，之後步行去還劍湖西側黎太祖街跨年。", q:"Orient Spa, 113 Hang Bong, Hanoi"},
-   {t:"21:40", k:"跨年", img:"countdown", alt:"還劍湖上空的跨年煙火與紅色棲旭橋", h:"還劍湖西側黎太祖街湖畔看跨年煙火", p:"按摩完步行過來，站在黎太祖街（Lê Thái Tổ）湖畔正對龜塔，找視線不被樹擋的位置，免費看煙火迎接 2027。", status:"免費參觀", tone:"free", d:"不要去東側廣場演唱會（免費票已發完），也不要去東經義塾廣場人擠人。站在湖西側黎太祖街湖畔往東看，龜塔、湖面倒影和煙火同框；煙火 00:00–00:15，發射點在湖東側中央郵局前方。湖邊道路 18:00 封車至 00:30，只能步行；今晚可能毛毛雨、約 17°C、風大，帶傘和薄外套。煙火結束步行回 Mercure。人多先約走散集合點，貴重物品放前面。", q:"Le Thai To Street, Hoan Kiem Lake, Hanoi"}
+   {t:"21:40", k:"跨年", img:"countdown", alt:"還劍湖上空的跨年煙火與紅色棲旭橋", h:"還劍湖西側黎太祖街湖畔看跨年煙火", p:"按摩完步行過來，站在黎太祖街（Lê Thái Tổ）湖畔正對龜塔，找視線不被樹擋的位置，免費看煙火迎接 2027。", status:"免費參觀", tone:"free", d:"不要去東側廣場演唱會（免費票已發完），也不要去東經義塾廣場人擠人。站在湖西側黎太祖街湖畔往東看，龜塔、湖面倒影和煙火同框；煙火 00:00–00:15，發射點在湖東側中央郵局前方。湖邊道路 18:00 封車至 00:30，只能步行；今晚可能毛毛雨、約 17°C、風大，帶傘和薄外套。煙火結束步行回 Mercure。人多先約走散集合點，貴重物品放前面。", q:"Phố Lê Thái Tổ, Hoàn Kiếm, Hà Nội", maps:"https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%91+L%C3%AA+Th%C3%A1i+T%E1%BB%95%2C+Ho%C3%A0n+Ki%E1%BA%BFm%2C+H%C3%A0+N%E1%BB%99i"}
   ]},
  {date:"1/1", dow:"週五", title:"新年第一天，回家", intro:"退房寄行李、先吃 Phở Luân 河粉早餐，再去樂天超市、Pizza 4P's 午餐、冰淇淋、回飯店拿行李，下午去機場。",
   stops:[
@@ -431,7 +431,7 @@ function show(i, scroll){
     ' · 第 ' + (i+1) + ' 天</span><h2>' + esc(d.title) + '</h2><p>' + esc(d.intro) + '</p></div>';
   html += '<div class="timeline">';
   d.stops.forEach(function(s, j){
-    var maps = (window.MapHelpers && s.q) ? MapHelpers.mapsSearchUrl({label: s.q}) : null;
+    var maps = s.maps || ((window.MapHelpers && s.q) ? MapHelpers.mapsSearchUrl({label: s.q}) : null);
     html += '<div class="stop"><span class="dot"></span><article class="card">' +
       '<img src="assets/' + s.img + '.jpg" alt="' + esc(s.alt) + '" loading="lazy">' +
       '<div class="body"><div class="meta"><span class="time">' + s.t + '</span>' +
